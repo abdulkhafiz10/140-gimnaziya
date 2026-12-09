@@ -1,0 +1,2558 @@
+{
+ "source": "Официальный реестр долевого строительства РК (через developers.kz)",
+ "updated": "06.12.2026",
+ "items": [
+  {
+   "slug": "zhk-lumiere-bazis-2",
+   "name": "Lumiere",
+   "lat": 43.221921,
+   "lon": 76.929567,
+   "objects": [
+    {
+     "obj": "ЖК \"Lumiere\" (Пятна 11, 12, 13)",
+     "sold": 8.6,
+     "planned": "2025-12-02",
+     "start": "2024-04-02"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 1,
+   "address": "г. Алматы, р. Бостандыкский, пр. Аль-Фараби, уч. 69",
+   "url": "https://developers.kz/market/zhk-lumiere-bazis-2"
+  },
+  {
+   "slug": "zhk-sensata-city-sensata",
+   "name": "Sensata City",
+   "lat": 43.213754,
+   "lon": 76.792655,
+   "objects": [
+    {
+     "obj": "ЖК \"Sensata City\" (очередь 3)",
+     "sold": 0,
+     "planned": "2026-08-28",
+     "start": "2022-10-28"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 12,
+   "houses": null,
+   "entrances": null,
+   "address": "р. Наурызбайский, мкр. Шугыла, ул. Коктерек, участок №139",
+   "url": "https://developers.kz/market/zhk-sensata-city-sensata"
+  },
+  {
+   "slug": "zhk-arena-park-comfort-3",
+   "name": "Arena Park Comfort - 3",
+   "lat": 43.27466,
+   "lon": 76.815411,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena Park Comfort - 3\"",
+     "sold": 0,
+     "planned": "2027-05-25",
+     "start": "2023-09-25"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 12,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Алатауский, мкр. Гажайып, уч. 5",
+   "url": "https://developers.kz/market/zhk-arena-park-comfort-3"
+  },
+  {
+   "slug": "zhk-arena-park-comfort-4",
+   "name": "Arena Park Comfort - 4",
+   "lat": 43.274201,
+   "lon": 76.815734,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena Park Comfort - 4\"",
+     "sold": 0,
+     "planned": "2026-09-04",
+     "start": "2023-08-04"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатауский, мкр. Гажайып, уч. 5",
+   "url": "https://developers.kz/market/zhk-arena-park-comfort-4"
+  },
+  {
+   "slug": "zhk-satpaev",
+   "name": "SATPAEV",
+   "lat": 43.23,
+   "lon": 76.88,
+   "objects": [
+    {
+     "obj": "ЖК \"SATPAEV\" (пятна 9-12)",
+     "sold": 40.2,
+     "planned": "2028-11-18",
+     "start": "2025-12-18"
+    },
+    {
+     "obj": "ЖК \"SATPAEV\"",
+     "sold": 78.8,
+     "planned": "2026-05-07",
+     "start": "2023-06-07"
+    },
+    {
+     "obj": "ЖК \"SATPAEV\" (пятна 5-8)",
+     "sold": 45.6,
+     "planned": "2028-07-01",
+     "start": "2025-08-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 3,
+   "entrances": 9,
+   "address": "г. Алматы, ул. Сатпаева , д. 90/5",
+   "url": "https://developers.kz/market/zhk-satpaev"
+  },
+  {
+   "slug": "zhk-raaf-park",
+   "name": "RAAF Park",
+   "lat": 43.245715,
+   "lon": 76.961031,
+   "objects": [
+    {
+     "obj": "ЖК «RAAF Park»",
+     "sold": 2.6,
+     "planned": "2026-02-12",
+     "start": "2023-12-13"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, ул. Бекхожина, 3/1",
+   "url": "https://developers.kz/market/zhk-raaf-park"
+  },
+  {
+   "slug": "zhk-verdi",
+   "name": "Verdi",
+   "lat": 43.22791,
+   "lon": 76.885219,
+   "objects": [
+    {
+     "obj": "ЖК \"Verdi\" (2 очередь)",
+     "sold": 90.9,
+     "planned": "2026-05-24",
+     "start": "2024-06-24"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 9,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Бостандыкский, ул. Егизбаева, уч. 9/1",
+   "url": "https://developers.kz/market/zhk-verdi"
+  },
+  {
+   "slug": "zhk-riviera-plus-bazis",
+   "name": "RIVIERA PLUS",
+   "lat": 43.22868,
+   "lon": 76.877247,
+   "objects": [
+    {
+     "obj": "ЖК \"RIVIERA PLUS\" (пятна 26,27,28)",
+     "sold": 43.3,
+     "planned": "2027-03-08",
+     "start": "2024-01-08"
+    },
+    {
+     "obj": "ЖК \"RIVIERA PLUS\" (пятно 22, 23)",
+     "sold": 76.3,
+     "planned": "2026-09-01",
+     "start": "2024-04-01"
+    },
+    {
+     "obj": "ЖК \"RIVIERA PLUS\" (пятна 24, 25)",
+     "sold": 77,
+     "planned": "2026-08-01",
+     "start": "2024-04-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 16,
+   "houses": 3,
+   "entrances": 5,
+   "address": "г. Алматы, ул. Сатпаева, уч. 90/74",
+   "url": "https://developers.kz/market/zhk-riviera-plus-bazis"
+  },
+  {
+   "slug": "zhk-riviera-plus-bazis-2",
+   "name": "Riviera Plus",
+   "lat": 43.229301,
+   "lon": 76.877347,
+   "objects": [
+    {
+     "obj": "ЖК \"Riviera Plus\" (очередь 20, 21)",
+     "sold": 71.7,
+     "planned": "2026-06-01",
+     "start": "2024-04-01"
+    },
+    {
+     "obj": "ЖК \"Riviera Plus\" (пятна 18, 19)",
+     "sold": 88.7,
+     "planned": "2026-03-01",
+     "start": "2024-04-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 16,
+   "houses": 2,
+   "entrances": 2,
+   "address": "г. Алматы, р. Бостандыкский, ул. Сатпаева, д 90/74",
+   "url": "https://developers.kz/market/zhk-riviera-plus-bazis-2"
+  },
+  {
+   "slug": "zhk-nurly-dala-2-bazis-2",
+   "name": "Nurly Dala 2",
+   "lat": 43.229318,
+   "lon": 76.785106,
+   "objects": [
+    {
+     "obj": "ЖК \"Nurly Dala 2\" (пятна 31, 32)",
+     "sold": 59.7,
+     "planned": "2026-01-09",
+     "start": "2024-09-09"
+    },
+    {
+     "obj": "ЖК \"Nurly Dala 2\" (пятно 28)",
+     "sold": 90.3,
+     "planned": "2025-05-11",
+     "start": "2023-09-11"
+    },
+    {
+     "obj": "ЖК \"Nurly Dala 2\" (пятно 27)",
+     "sold": 90.3,
+     "planned": "2025-05-11",
+     "start": "2023-09-11"
+    },
+    {
+     "obj": "ЖК \"Nurly Dala 2\" (пятно 26)",
+     "sold": 68.8,
+     "planned": "2025-06-20",
+     "start": "2023-10-20"
+    },
+    {
+     "obj": "ЖК \"Nurly Dala 2\" (пятно 25)",
+     "sold": 71.9,
+     "planned": "2025-06-20",
+     "start": "2023-10-20"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 5,
+   "entrances": 7,
+   "address": "г. Алматы, р. Бостандыкский, пр. Райымбек, 590/15",
+   "url": "https://developers.kz/market/zhk-nurly-dala-2-bazis-2"
+  },
+  {
+   "slug": "zhk-klubnyy-dom-44",
+   "name": "Клубный дом 44",
+   "lat": 43.205718,
+   "lon": 76.8962,
+   "objects": [
+    {
+     "obj": "ЖК \"Клубный дом 44\" (пятно 20)",
+     "sold": 75,
+     "planned": "2026-02-18",
+     "start": "2024-03-18"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 1,
+   "address": "г. Алматы, р. Бостандыкский, ул. Радостовца, уч. №359",
+   "url": "https://developers.kz/market/zhk-klubnyy-dom-44"
+  },
+  {
+   "slug": "zhk-mzhk-parasat-ii-parasat-capital-2",
+   "name": "МЖК Parasat II",
+   "lat": 43.298315,
+   "lon": 76.980643,
+   "objects": [
+    {
+     "obj": "МЖК \"Parasat II\" (2 очередь)",
+     "sold": 92.3,
+     "planned": "2025-07-01",
+     "start": "2024-06-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 2,
+   "address": "г. Алматы, ПК им. Д. Кунаева, уч. 189/1",
+   "url": "https://developers.kz/market/zhk-mzhk-parasat-ii-parasat-capital-2"
+  },
+  {
+   "slug": "zhk-auezov-city-bazis",
+   "name": "AUEZOV CITY",
+   "lat": 43.26,
+   "lon": 76.9,
+   "objects": [
+    {
+     "obj": "ЖК \"AUEZOV CITY\"",
+     "sold": 54.5,
+     "planned": "2027-02-06",
+     "start": "2024-08-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 15,
+   "houses": null,
+   "entrances": 4,
+   "address": "г. Алматы, р. Алмалы, пр. Райымбека, уч. 210/9, уч. 210/11",
+   "url": "https://developers.kz/market/zhk-auezov-city-bazis"
+  },
+  {
+   "slug": "zhk-dream-city-family-a-bi-group-2",
+   "name": "Dream City. Family - A",
+   "lat": 43.303705,
+   "lon": 76.989393,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City. Family - A\"",
+     "sold": 0,
+     "planned": "2026-08-06",
+     "start": "2024-08-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 11,
+   "address": "г. Алматы, р. Турсибский, мкр. Кайрат, уч. 135/11",
+   "url": "https://developers.kz/market/zhk-dream-city-family-a-bi-group-2"
+  },
+  {
+   "slug": "zhk-dream-city-family-b",
+   "name": "Dream City Family - B",
+   "lat": 43.3,
+   "lon": 77,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - B (Comfort P+)\"",
+     "sold": 94.6,
+     "planned": "2026-01-06",
+     "start": "2024-08-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Турксибский, мкр. Кайрат, уч.135/20",
+   "url": "https://developers.kz/market/zhk-dream-city-family-b"
+  },
+  {
+   "slug": "zhk-nurly-dala-2-bazis",
+   "name": "NURLY DALA 2",
+   "lat": 43.230438,
+   "lon": 76.784866,
+   "objects": [
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 34, 35, 36, 37)",
+     "sold": 76.7,
+     "planned": "2026-08-10",
+     "start": "2024-12-10"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 66, 65, 67)",
+     "sold": 47.3,
+     "planned": "2027-01-08",
+     "start": "2025-01-08"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 70, 71, 72)",
+     "sold": 30.1,
+     "planned": "2027-10-24",
+     "start": "2025-04-24"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 68, 69)",
+     "sold": 65.4,
+     "planned": "2026-07-14",
+     "start": "2025-03-14"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 43, 44)",
+     "sold": 6.8,
+     "planned": "2027-03-18",
+     "start": "2025-11-18"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 41, 42)",
+     "sold": 38.9,
+     "planned": "2027-07-18",
+     "start": "2025-11-18"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 39, 40)",
+     "sold": 42.4,
+     "planned": "2027-07-18",
+     "start": "2025-11-18"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 45, 46)",
+     "sold": 17.4,
+     "planned": "2027-07-18",
+     "start": "2025-11-18"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятна 47, 48)",
+     "sold": 16,
+     "planned": "2027-07-18",
+     "start": "2025-11-18"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (пятно 33)",
+     "sold": 84,
+     "planned": "2025-11-09",
+     "start": "2024-09-09"
+    },
+    {
+     "obj": "ЖК \"NURLY DALA 2\" (очередь 38)",
+     "sold": 48.4,
+     "planned": "2027-02-18",
+     "start": "2025-11-18"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 11,
+   "entrances": 24,
+   "address": "г. Алматы, р. Наурызбай, пр. Райымбека, уч. 590/21",
+   "url": "https://developers.kz/market/zhk-nurly-dala-2-bazis"
+  },
+  {
+   "slug": "zhk-white-residence",
+   "name": "White Residence",
+   "lat": 43.200679,
+   "lon": 76.810624,
+   "objects": [
+    {
+     "obj": "ЖК \"White Residence\" (2 очередь)",
+     "sold": 80.4,
+     "planned": "2027-02-01",
+     "start": "2025-08-01"
+    },
+    {
+     "obj": "ЖК \"White Residence\" (пятно 1)",
+     "sold": 84.6,
+     "planned": "2025-07-21",
+     "start": "2024-08-21"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 4,
+   "houses": 2,
+   "entrances": 16,
+   "address": "г. Алматы, р. Наурызбайский, мкр Таусамалы, уч. № 49/1",
+   "url": "https://developers.kz/market/zhk-white-residence"
+  },
+  {
+   "slug": "zhk-maxima-city-kazsmu",
+   "name": "Maxima City",
+   "lat": 43.263827,
+   "lon": 76.898257,
+   "objects": [
+    {
+     "obj": "ЖК \"Maxima City\" (3 очередь)",
+     "sold": 5.2,
+     "planned": "2027-07-26",
+     "start": "2026-07-27"
+    },
+    {
+     "obj": "ЖК \"Maxima City\" (2 очередь)",
+     "sold": 51.7,
+     "planned": "2025-12-20",
+     "start": "2024-08-20"
+    },
+    {
+     "obj": "ЖК \"Maxima City\" (пятно 2)",
+     "sold": 8,
+     "planned": "2027-07-28",
+     "start": "2026-07-29"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 3,
+   "entrances": 13,
+   "address": "г. Алматы, р. Жетысу, ул. Боткина, уч. 1/1",
+   "url": "https://developers.kz/market/zhk-maxima-city-kazsmu"
+  },
+  {
+   "slug": "zhk-dream-city-eco-a",
+   "name": "Dream City Eco - A",
+   "lat": 43.309123,
+   "lon": 76.993756,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco - A\" (Комфорт)",
+     "sold": 88.2,
+     "planned": "2026-01-04",
+     "start": "2024-10-04"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Турксибский, мкр. Кайрат, уч. 716 /15",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-a"
+  },
+  {
+   "slug": "zhk-dream-city-eco-b",
+   "name": "Dream City Eco - B",
+   "lat": 43.306131,
+   "lon": 76.991372,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco - B (Комфорт)\"",
+     "sold": 91.8,
+     "planned": "2026-10-01",
+     "start": "2024-10-31"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Турксибский, мкр. Кайрат, уч. 716/15",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-b"
+  },
+  {
+   "slug": "zhk-dream-city-family-a-bi-group",
+   "name": "Dream City Family - A",
+   "lat": 43.31,
+   "lon": 77.01,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - A (Comfort P+)\"",
+     "sold": 97.6,
+     "planned": "2026-08-06",
+     "start": "2024-08-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 11,
+   "address": "г. Алматы, р. Турксибский, мкр. Кайрат , уч. 135/11",
+   "url": "https://developers.kz/market/zhk-dream-city-family-a-bi-group"
+  },
+  {
+   "slug": "zhk-dream-city-eco-c",
+   "name": "Dream City Eco - C",
+   "lat": 43.30841,
+   "lon": 76.996737,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco - C\"",
+     "sold": 94.8,
+     "planned": "2026-11-09",
+     "start": "2024-12-09"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Турксибский, мкр. Кайрат, уч. 716/15",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-c"
+  },
+  {
+   "slug": "zhk-arena-city-sport-a-1",
+   "name": "Arena City. Sport A - 1",
+   "lat": 43.276455,
+   "lon": 76.813102,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City. Sport A (Comfort) - 1\"",
+     "sold": 86.8,
+     "planned": "2026-04-30",
+     "start": "2025-01-30"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 14,
+   "address": "г.Алматы, р. Алатауский, мкр. Гажайып, уч. 33",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-a-1"
+  },
+  {
+   "slug": "zhk-arena-city-sport-v",
+   "name": "Arena City. Sport В",
+   "lat": 43.273245,
+   "lon": 76.812415,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City. Sport В\"",
+     "sold": 92.7,
+     "planned": "2026-04-29",
+     "start": "2025-01-29"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 12,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 31",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-v"
+  },
+  {
+   "slug": "zhk-dastur-1",
+   "name": "Dastur - 1",
+   "lat": 43.200229,
+   "lon": 76.797298,
+   "objects": [
+    {
+     "obj": "ЖК \"Dastur - 1\"",
+     "sold": 96.3,
+     "planned": "2026-12-12",
+     "start": "2025-02-12"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Наурызбайский, мкр. Акжар, ул. С. Зиманов, уч. 5Б",
+   "url": "https://developers.kz/market/zhk-dastur-1"
+  },
+  {
+   "slug": "zhk-dastur-2",
+   "name": "Dastur - 2",
+   "lat": 43.199467,
+   "lon": 76.797792,
+   "objects": [
+    {
+     "obj": "ЖК \"Dastur - 2\"",
+     "sold": 97.1,
+     "planned": "2026-12-11",
+     "start": "2025-02-11"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Наурызбайский, мкр. Акжар, ул. С. Зиманов, уч. 5/1",
+   "url": "https://developers.kz/market/zhk-dastur-2"
+  },
+  {
+   "slug": "zhk-arena-city-sport-d-1",
+   "name": "Arena City Sport D - 1",
+   "lat": 43.273393,
+   "lon": 76.81072,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport D - 1\"",
+     "sold": 98.8,
+     "planned": "2027-01-27",
+     "start": "2025-02-27"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 12,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 30",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-d-1"
+  },
+  {
+   "slug": "zhk-vesper-residence-complex",
+   "name": "VESPER Residence Complex",
+   "lat": 43.226357,
+   "lon": 76.93614,
+   "objects": [
+    {
+     "obj": "ЖК \"VESPER Residence Complex\" (пятна 12, 16, 19, 20)",
+     "sold": 0.7,
+     "planned": "2026-05-29",
+     "start": "2025-01-29"
+    },
+    {
+     "obj": "ЖК \"VESPER Residence Complex\" (пятна 14, 18)",
+     "sold": 0,
+     "planned": "2026-09-11",
+     "start": "2025-03-11"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 2,
+   "entrances": 6,
+   "address": "г. Алматы, р. Бостандык, ул. Маркова, д. 54",
+   "url": "https://developers.kz/market/zhk-vesper-residence-complex"
+  },
+  {
+   "slug": "zhk-white-residence-2",
+   "name": "White Residence 2",
+   "lat": 43.20105,
+   "lon": 76.810323,
+   "objects": [
+    {
+     "obj": "ЖК \"White Residence 2\" (1 очередь)",
+     "sold": 80.4,
+     "planned": "2026-05-15",
+     "start": "2024-12-19"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 5,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Наурызбай, мкр. Шугыла, мкр Таусамалы, уч. 49/1",
+   "url": "https://developers.kz/market/zhk-white-residence-2"
+  },
+  {
+   "slug": "zhk-arena-city-sport-c-1",
+   "name": "Arena City Sport C - 1",
+   "lat": 43.275893,
+   "lon": 76.810141,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport C (Comfort P-) - 1\"",
+     "sold": 97.9,
+     "planned": "2027-01-27",
+     "start": "2025-02-27"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 13,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 32",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-c-1"
+  },
+  {
+   "slug": "zhk-saulet-1",
+   "name": "Saulet-1",
+   "lat": 43.269273,
+   "lon": 76.921479,
+   "objects": [
+    {
+     "obj": "ЖК \"Saulet-1\"",
+     "sold": 76,
+     "planned": "2027-06-02",
+     "start": "2025-05-02"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 4,
+   "address": "г. Алматы, р. Жетысу, пр. Райымбека, уч. 219/5",
+   "url": "https://developers.kz/market/zhk-saulet-1"
+  },
+  {
+   "slug": "zhk-saulet-2",
+   "name": "Saulet - 2",
+   "lat": 43.269292,
+   "lon": 76.921651,
+   "objects": [
+    {
+     "obj": "ЖК \"Saulet - 2\"",
+     "sold": 89.8,
+     "planned": "2027-06-02",
+     "start": "2025-05-02"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Жетысу, пр. Райымбека, уч. 219/7",
+   "url": "https://developers.kz/market/zhk-saulet-2"
+  },
+  {
+   "slug": "zhk-jan-dostar",
+   "name": "JAN DOSTAR",
+   "lat": 43.342268,
+   "lon": 76.934804,
+   "objects": [
+    {
+     "obj": "ЖК \"JAN DOSTAR\" (пятна 1-6)",
+     "sold": 26.6,
+     "planned": "2027-10-06",
+     "start": "2025-03-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Турксиб, ул. Петрозаводская, уч. 7/4",
+   "url": "https://developers.kz/market/zhk-jan-dostar"
+  },
+  {
+   "slug": "zhk-ktk-mzhk-parasat-2-iii",
+   "name": "КТК/МЖК \"Parasat 2\" III",
+   "lat": 43.298565,
+   "lon": 76.980091,
+   "objects": [
+    {
+     "obj": "КТК/МЖК \"Parasat 2\" III",
+     "sold": 82.2,
+     "planned": "2026-08-04",
+     "start": "2025-03-04"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г.Алматы, Турксибский район, улица ПК имени Д.А. Кунаева, участок 189/1",
+   "url": "https://developers.kz/market/zhk-ktk-mzhk-parasat-2-iii"
+  },
+  {
+   "slug": "zhk-arena-city-park-a-b",
+   "name": "Arena City Park A-B",
+   "lat": 43.275487,
+   "lon": 76.81911,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Park A-B\"",
+     "sold": 83.6,
+     "planned": "2026-06-27",
+     "start": "2025-03-27"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Алатау, мкр. Дарабоз, уч. 143",
+   "url": "https://developers.kz/market/zhk-arena-city-park-a-b"
+  },
+  {
+   "slug": "zhk-arena-city-life-a-1",
+   "name": "Arena City Life A - 1",
+   "lat": 43.252173,
+   "lon": 76.81145,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Life A - 1\"",
+     "sold": 96.5,
+     "planned": "2026-08-15",
+     "start": "2025-05-15"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Ботакоз, уч. 1",
+   "url": "https://developers.kz/market/zhk-arena-city-life-a-1"
+  },
+  {
+   "slug": "zhk-dream-city-tech-a",
+   "name": "Dream City Tech - A",
+   "lat": 43.305444,
+   "lon": 77.014976,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Tech - A\"",
+     "sold": 24.7,
+     "planned": "2026-07-06",
+     "start": "2025-05-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 4,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Медеу, тр. Кульджинский, уч. 80/1",
+   "url": "https://developers.kz/market/zhk-dream-city-tech-a"
+  },
+  {
+   "slug": "zhk-dream-city-tech-b",
+   "name": "Dream City Tech - B",
+   "lat": 43.306178,
+   "lon": 77.015941,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Tech - B\"",
+     "sold": 14.6,
+     "planned": "2026-07-06",
+     "start": "2025-05-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 4,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Медеу, тр. Кульджинский, уч. 80/1",
+   "url": "https://developers.kz/market/zhk-dream-city-tech-b"
+  },
+  {
+   "slug": "zhk-atmosfera-atamura-group",
+   "name": "Атмосфера",
+   "lat": 43.327418,
+   "lon": 77.018843,
+   "objects": [
+    {
+     "obj": "ЖК \"Атмосфера\" (5 очередь)",
+     "sold": 47.1,
+     "planned": "2026-10-24",
+     "start": "2025-05-06"
+    },
+    {
+     "obj": "ЖК \"Атмосфера\" (6 очередь)",
+     "sold": 53.5,
+     "planned": "2026-12-11",
+     "start": "2025-08-11"
+    },
+    {
+     "obj": "ЖК \"Атмосфера\" (4 очередь)",
+     "sold": 31.3,
+     "planned": "2026-05-24",
+     "start": "2024-12-24"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 5,
+   "houses": 3,
+   "entrances": 18,
+   "address": "г. Алматы, р. Турксиб, мкр. Нуршашкан, ПК Дехан 335/1, Алатау, уч. 48",
+   "url": "https://developers.kz/market/zhk-atmosfera-atamura-group"
+  },
+  {
+   "slug": "zhk-mzhk-kaspiy",
+   "name": "МЖК Каспий",
+   "lat": 43.297761,
+   "lon": 76.831255,
+   "objects": [
+    {
+     "obj": "МЖК \"Каспий\"",
+     "sold": 75.6,
+     "planned": "2026-08-18",
+     "start": "2025-02-18"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 5,
+   "houses": null,
+   "entrances": 3,
+   "address": "г. Алматы, р. Алатау, мкр. 20, уч. 27",
+   "url": "https://developers.kz/market/zhk-mzhk-kaspiy"
+  },
+  {
+   "slug": "zhk-dream-city-family-c",
+   "name": "Dream City Family - C",
+   "lat": 43.306688,
+   "lon": 77.008346,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - C\"",
+     "sold": 94.3,
+     "planned": "2027-05-27",
+     "start": "2025-06-27"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 135/ 24",
+   "url": "https://developers.kz/market/zhk-dream-city-family-c"
+  },
+  {
+   "slug": "zhk-dream-city-family-d",
+   "name": "Dream City Family - D",
+   "lat": 43.307567,
+   "lon": 77.007165,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - D\"",
+     "sold": 87.3,
+     "planned": "2027-05-27",
+     "start": "2025-06-27"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 135/22",
+   "url": "https://developers.kz/market/zhk-dream-city-family-d"
+  },
+  {
+   "slug": "zhk-arena-city-park-c",
+   "name": "Arena City Park C",
+   "lat": 43.274674,
+   "lon": 76.825418,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Park C\"",
+     "sold": 84.3,
+     "planned": "2027-02-23",
+     "start": "2025-06-23"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Алатау, мкр. Дарабоз, уч. 143",
+   "url": "https://developers.kz/market/zhk-arena-city-park-c"
+  },
+  {
+   "slug": "zhk-arena-city-sport-e",
+   "name": "Arena City Sport E",
+   "lat": 43.273532,
+   "lon": 76.808053,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport E\"",
+     "sold": 97.6,
+     "planned": "2027-06-10",
+     "start": "2025-07-10"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 17,
+   "address": "г. Алматы, р. Алатау, мкр. Акмаржан, уч. 27",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-e"
+  },
+  {
+   "slug": "zhk-arena-city-sport-f",
+   "name": "Arena City Sport - F",
+   "lat": 43.272624,
+   "lon": 76.808048,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport - F\"",
+     "sold": 98.9,
+     "planned": "2027-06-11",
+     "start": "2025-07-11"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Алатау, мкр. Акмаржан, уч. 27",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-f"
+  },
+  {
+   "slug": "zhk-dream-city-family-k",
+   "name": "Dream City Family - K",
+   "lat": 43.306818,
+   "lon": 77.000288,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - K\"",
+     "sold": 81.4,
+     "planned": "2027-02-19",
+     "start": "2025-07-04"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Турксибский , мкр. Кайрат, уч. 186 /1",
+   "url": "https://developers.kz/market/zhk-dream-city-family-k"
+  },
+  {
+   "slug": "zhk-altai-city",
+   "name": "ALTAI CITY",
+   "lat": 43.348424,
+   "lon": 76.989339,
+   "objects": [
+    {
+     "obj": "ЖК \"ALTAI CITY\"",
+     "sold": 34.8,
+     "planned": "2027-03-14",
+     "start": "2025-04-14"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Турксиб, мкр. &quot;Алтай-2&quot;, д. 54а",
+   "url": "https://developers.kz/market/zhk-altai-city"
+  },
+  {
+   "slug": "zhk-premium-complex-vesper",
+   "name": "Premium complex VESPER",
+   "lat": 43.226099,
+   "lon": 76.935925,
+   "objects": [
+    {
+     "obj": "ЖК \"Premium complex VESPER\" (пятна 12,16,19,20)",
+     "sold": 68.8,
+     "planned": "2026-12-04",
+     "start": "2025-08-04"
+    },
+    {
+     "obj": "ЖК \"Premium complex VESPER\" (пятна 14,18)",
+     "sold": 48.6,
+     "planned": "2027-02-04",
+     "start": "2025-08-04"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": 2,
+   "entrances": 6,
+   "address": "г. Алматы, р. Бостандык, ул. Маркова, д. 54",
+   "url": "https://developers.kz/market/zhk-premium-complex-vesper"
+  },
+  {
+   "slug": "zhk-dastur-3",
+   "name": "Dastur - 3",
+   "lat": 43.198419,
+   "lon": 76.797888,
+   "objects": [
+    {
+     "obj": "ЖК \"Dastur - 3\"",
+     "sold": 95.2,
+     "planned": "2027-05-11",
+     "start": "2025-07-11"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г.Алматы, р. Наурызбайский, мкр. Акжар, ул. Салык Зиманов, уч. 5А",
+   "url": "https://developers.kz/market/zhk-dastur-3"
+  },
+  {
+   "slug": "zhk-dream-city-family-f",
+   "name": "Dream City Family - F",
+   "lat": 43.306958,
+   "lon": 77.00577,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - F\"",
+     "sold": 98.1,
+     "planned": "2027-06-14",
+     "start": "2025-08-14"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Турксиб, ул. Д. Кунаева, уч. 518",
+   "url": "https://developers.kz/market/zhk-dream-city-family-f"
+  },
+  {
+   "slug": "zhk-arena-city-balance-b",
+   "name": "Arena City Balance - B",
+   "lat": 43.274682,
+   "lon": 76.815645,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Balance - B\"",
+     "sold": 89.9,
+     "planned": "2027-07-13",
+     "start": "2025-08-13"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 11,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 9",
+   "url": "https://developers.kz/market/zhk-arena-city-balance-b"
+  },
+  {
+   "slug": "zhk-lumiere-bazis",
+   "name": "LUMIERE",
+   "lat": 43.203987,
+   "lon": 76.921034,
+   "objects": [
+    {
+     "obj": "ЖК \"LUMIERE\" (пятна 14, 15)",
+     "sold": 4.6,
+     "planned": "2026-08-15",
+     "start": "2025-08-15"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 2,
+   "address": "г. Алматы, р. Бостандык, пр. Аль-Фараби, уч. 69Е",
+   "url": "https://developers.kz/market/zhk-lumiere-bazis"
+  },
+  {
+   "slug": "zhk-dream-city-family-g",
+   "name": "Dream City Family - G",
+   "lat": 43.308691,
+   "lon": 77.011564,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - G\"",
+     "sold": 96.8,
+     "planned": "2027-06-14",
+     "start": "2025-08-14"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Турксиб, ул. ПК им. Д.А. Кунаева, уч. 518",
+   "url": "https://developers.kz/market/zhk-dream-city-family-g"
+  },
+  {
+   "slug": "zhk-dastur-4",
+   "name": "Dastur - 4",
+   "lat": 43.198434,
+   "lon": 76.799229,
+   "objects": [
+    {
+     "obj": "ЖК \"Dastur - 4\"",
+     "sold": 71.7,
+     "planned": "2027-06-29",
+     "start": "2025-08-29"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Наурызбай, мкр. Акжар, ул. С. Зиманов, уч. 5В",
+   "url": "https://developers.kz/market/zhk-dastur-4"
+  },
+  {
+   "slug": "zhk-parkville",
+   "name": "PARKVILLE",
+   "lat": 43.187812,
+   "lon": 76.85694,
+   "objects": [
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 8, 9)",
+     "sold": 37.5,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 12, 13)",
+     "sold": 54.2,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 10,11)",
+     "sold": 33.3,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 42, 43)",
+     "sold": 10,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 40, 41)",
+     "sold": 0,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятна 1,2)",
+     "sold": 18.8,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятно 5)",
+     "sold": 86.7,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятно 3)",
+     "sold": 53.3,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятно 4)",
+     "sold": 46.7,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятно 7)",
+     "sold": 41.7,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    },
+    {
+     "obj": "ЖК \"PARKVILLE\" (пятно 6)",
+     "sold": 50,
+     "planned": "2029-02-15",
+     "start": "2025-08-15"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 3,
+   "houses": 11,
+   "entrances": 17,
+   "address": "г. Алматы, р. Наурызбай, мкр. Курамыс, ул. А. Сейдимбек, уч. 46/2",
+   "url": "https://developers.kz/market/zhk-parkville"
+  },
+  {
+   "slug": "zhk-dream-city-art-a",
+   "name": "Dream City Art - A",
+   "lat": 43.302414,
+   "lon": 77.016885,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Art - A\"",
+     "sold": 91.9,
+     "planned": "2027-06-12",
+     "start": "2025-09-12"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Медеу, тр. Кульджинский, уч. 62/5",
+   "url": "https://developers.kz/market/zhk-dream-city-art-a"
+  },
+  {
+   "slug": "zhk-auezov-city-pro",
+   "name": "AUEZOV CITY PRO",
+   "lat": 43.262105,
+   "lon": 76.89934,
+   "objects": [
+    {
+     "obj": "ЖК \"AUEZOV CITY PRO\" (пятна 17, 18, 19)",
+     "sold": 74.1,
+     "planned": "2027-12-19",
+     "start": "2025-06-19"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 15,
+   "houses": null,
+   "entrances": 3,
+   "address": "г. Алматы, р. Алмалы, пр. Райымбека, уч. 210/8",
+   "url": "https://developers.kz/market/zhk-auezov-city-pro"
+  },
+  {
+   "slug": "zhk-dream-city-art-b",
+   "name": "Dream City Art - B",
+   "lat": 43.303062,
+   "lon": 77.017025,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Art - B\"",
+     "sold": 90.6,
+     "planned": "2027-05-01",
+     "start": "2025-10-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Медеу, тракт Кульджинский, уч. 62/5",
+   "url": "https://developers.kz/market/zhk-dream-city-art-b"
+  },
+  {
+   "slug": "zhk-dream-city-family-l",
+   "name": "Dream City Family - L",
+   "lat": 43.306427,
+   "lon": 76.998861,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - L\"",
+     "sold": 84.5,
+     "planned": "2027-04-03",
+     "start": "2025-10-03"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 186/1",
+   "url": "https://developers.kz/market/zhk-dream-city-family-l"
+  },
+  {
+   "slug": "zhk-arena-city-balance-a",
+   "name": "Arena City Balance - A",
+   "lat": 43.271675,
+   "lon": 76.810656,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Balance - A\"",
+     "sold": 97.7,
+     "planned": "2027-09-21",
+     "start": "2025-10-21"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 29",
+   "url": "https://developers.kz/market/zhk-arena-city-balance-a"
+  },
+  {
+   "slug": "zhk-arena-city-sport-g",
+   "name": "Arena City Sport - G",
+   "lat": 43.273354,
+   "lon": 76.805849,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport - G\"",
+     "sold": 91.5,
+     "planned": "2027-09-21",
+     "start": "2025-10-21"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 12,
+   "address": "г. Алматы, р. Алатау, мкр. Акмаржан, уч. 26",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-g"
+  },
+  {
+   "slug": "zhk-neopark",
+   "name": "NEOPARK",
+   "lat": 43.251267,
+   "lon": 76.805291,
+   "objects": [
+    {
+     "obj": "\"NEOPARK\" (пятна 1-7)",
+     "sold": 82.7,
+     "planned": "2027-08-26",
+     "start": "2025-09-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Алатау, мкр. Ботакоз, уч. 3",
+   "url": "https://developers.kz/market/zhk-neopark"
+  },
+  {
+   "slug": "zhk-arena-city-life-c",
+   "name": "Arena City Life - C",
+   "lat": 43.256049,
+   "lon": 76.80896,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Life - C\"",
+     "sold": 54.2,
+     "planned": "2027-09-21",
+     "start": "2025-10-21"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Алатау, мкр. Ботакоз, уч. 10",
+   "url": "https://developers.kz/market/zhk-arena-city-life-c"
+  },
+  {
+   "slug": "zhk-arena-city-life-b",
+   "name": "Arena City Life - B",
+   "lat": 43.256377,
+   "lon": 76.810184,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Life - B\"",
+     "sold": 95.1,
+     "planned": "2027-09-21",
+     "start": "2025-10-21"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Ботакоз, уч. 10",
+   "url": "https://developers.kz/market/zhk-arena-city-life-b"
+  },
+  {
+   "slug": "zhk-the-residences-at-manifique",
+   "name": "THE RESIDENCES AT MANIFIQUE",
+   "lat": 43.206896,
+   "lon": 76.967243,
+   "objects": [
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 3)",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 2)",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 9)",
+     "sold": 22.2,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 5)",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 4)",
+     "sold": 22.2,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 7)",
+     "sold": 16.7,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 8)",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\" (пятно 6)",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    },
+    {
+     "obj": "ЖК \"THE RESIDENCES AT MANIFIQUE\"",
+     "sold": 0,
+     "planned": "2027-08-15",
+     "start": "2025-09-15"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 3,
+   "houses": 9,
+   "entrances": 9,
+   "address": "г. Алматы, р. Медеу, пр. Достык, д. 293",
+   "url": "https://developers.kz/market/zhk-the-residences-at-manifique"
+  },
+  {
+   "slug": "zhk-dream-city-art-c",
+   "name": "Dream City Art - C",
+   "lat": 43.302086,
+   "lon": 77.017014,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Art - C\"",
+     "sold": 94.1,
+     "planned": "2027-07-31",
+     "start": "2025-10-31"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г.Алматы, р. Медеуский, тракт Кульджинский, уч. 62/5",
+   "url": "https://developers.kz/market/zhk-dream-city-art-c"
+  },
+  {
+   "slug": "zhk-kd-benelux",
+   "name": "КД BENELUX",
+   "lat": 43.190503,
+   "lon": 76.878333,
+   "objects": [
+    {
+     "obj": "КД \"BENELUX\" (квартал G)",
+     "sold": 0,
+     "planned": "2028-04-04",
+     "start": "2026-09-04"
+    },
+    {
+     "obj": "КД \"BENELUX\" (квартал C)",
+     "sold": 17.6,
+     "planned": "2026-11-02",
+     "start": "2024-10-02"
+    },
+    {
+     "obj": "КД \"BENELUX\" (квартал F)",
+     "sold": 0,
+     "planned": "2028-04-04",
+     "start": "2026-09-04"
+    },
+    {
+     "obj": "КД \"BENELUX\" (квартал D)",
+     "sold": 11.9,
+     "planned": "2026-11-02",
+     "start": "2024-10-02"
+    },
+    {
+     "obj": "КД \"BENELUX\" (квартал E)",
+     "sold": 0,
+     "planned": "2028-03-04",
+     "start": "2026-09-04"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 3,
+   "houses": 5,
+   "entrances": 25,
+   "address": "г. Алматы, р. Бостандык, мкр. Мирас, д. 33",
+   "url": "https://developers.kz/market/zhk-kd-benelux"
+  },
+  {
+   "slug": "zhk-dream-city-eco-e",
+   "name": "Dream City Eco - E",
+   "lat": 43.308598,
+   "lon": 76.993175,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco - E\"",
+     "sold": 81.4,
+     "planned": "2027-09-30",
+     "start": "2025-10-30"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 716 /20",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-e"
+  },
+  {
+   "slug": "zhk-dream-city-eco-d",
+   "name": "Dream City Eco - D",
+   "lat": 43.308598,
+   "lon": 76.994076,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco - D\"",
+     "sold": 72,
+     "planned": "2027-09-30",
+     "start": "2025-10-30"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 716 /20",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-d"
+  },
+  {
+   "slug": "zhk-jar-jar",
+   "name": "Jar-Jar",
+   "lat": 43.263988,
+   "lon": 76.873006,
+   "objects": [
+    {
+     "obj": "ЖК \"Jar-Jar\"",
+     "sold": 2.9,
+     "planned": "2027-02-25",
+     "start": "2025-08-25"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 11,
+   "address": "г. Алматы, р. Алатау, ул. Фадеева, д. 38",
+   "url": "https://developers.kz/market/zhk-jar-jar"
+  },
+  {
+   "slug": "zhk-akkent",
+   "name": "Аккент",
+   "lat": 43.243014,
+   "lon": 76.807737,
+   "objects": [
+    {
+     "obj": "ЖК \"Аккент\" (1 очередь)",
+     "sold": 40.8,
+     "planned": "2027-09-25",
+     "start": "2025-09-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Аккент, д. 90/3",
+   "url": "https://developers.kz/market/zhk-akkent"
+  },
+  {
+   "slug": "zhk-tarlan",
+   "name": "Tarlan",
+   "lat": 43.263652,
+   "lon": 76.922112,
+   "objects": [
+    {
+     "obj": "ЖК \"Tarlan\" (1 очередь)",
+     "sold": 13.1,
+     "planned": "2027-07-26",
+     "start": "2025-09-26"
+    },
+    {
+     "obj": "ЖК \"Tarlan\" (2 очередь)",
+     "sold": 0.4,
+     "planned": "2027-08-30",
+     "start": "2025-10-30"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": 2,
+   "entrances": 11,
+   "address": "г. Алматы, р. Алмалы, ул. Макатаева, д. 129/1",
+   "url": "https://developers.kz/market/zhk-tarlan"
+  },
+  {
+   "slug": "zhk-mzhk-titul-town",
+   "name": "МЖК TITUL TOWN",
+   "lat": 43.296265,
+   "lon": 76.830504,
+   "objects": [
+    {
+     "obj": "МЖК \"TITUL TOWN\"",
+     "sold": 83.1,
+     "planned": "2026-10-26",
+     "start": "2025-08-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 5,
+   "houses": null,
+   "entrances": 4,
+   "address": "г. Алматы, р. Алатау, мкр. 20, уч. 36А",
+   "url": "https://developers.kz/market/zhk-mzhk-titul-town"
+  },
+  {
+   "slug": "zhk-dream-city-family-e",
+   "name": "Dream City Family - E",
+   "lat": 43.306349,
+   "lon": 77.007025,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family - E\"",
+     "sold": 88.2,
+     "planned": "2027-08-24",
+     "start": "2025-11-24"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 135/2",
+   "url": "https://developers.kz/market/zhk-dream-city-family-e"
+  },
+  {
+   "slug": "zhk-arena-city-balance-c",
+   "name": "Arena City Balance C",
+   "lat": 43.270308,
+   "lon": 76.81131,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Balance C\"",
+     "sold": 71.9,
+     "planned": "2027-08-19",
+     "start": "2025-12-19"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 16",
+   "url": "https://developers.kz/market/zhk-arena-city-balance-c"
+  },
+  {
+   "slug": "zhk-dream-city-tech-c",
+   "name": "Dream City Tech C",
+   "lat": 43.305744,
+   "lon": 77.015598,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Tech C\"",
+     "sold": 0,
+     "planned": "2027-07-20",
+     "start": "2025-11-20"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 4,
+   "houses": null,
+   "entrances": 13,
+   "address": "г. Алматы, р. Медеу, тр. Кульджинский, уч. 80/2",
+   "url": "https://developers.kz/market/zhk-dream-city-tech-c"
+  },
+  {
+   "slug": "zhk-dream-city-family-m",
+   "name": "Dream City Family M",
+   "lat": 43.306521,
+   "lon": 77.006929,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family M\"",
+     "sold": 45.4,
+     "planned": "2027-03-18",
+     "start": "2025-12-18"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 186 /1",
+   "url": "https://developers.kz/market/zhk-dream-city-family-m"
+  },
+  {
+   "slug": "zhk-dream-city-family-n",
+   "name": "Dream City Family N",
+   "lat": 43.30642,
+   "lon": 77.006736,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Family N\"",
+     "sold": 71.7,
+     "planned": "2026-11-24",
+     "start": "2025-12-24"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 3,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 186 /1",
+   "url": "https://developers.kz/market/zhk-dream-city-family-n"
+  },
+  {
+   "slug": "zhk-rams-saiahat",
+   "name": "RAMS Saiahat",
+   "lat": 43.272034,
+   "lon": 76.951826,
+   "objects": [
+    {
+     "obj": "ЖК \"RAMS Saiahat\"",
+     "sold": 4.4,
+     "planned": "2026-07-22",
+     "start": "2024-11-22"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 16,
+   "houses": null,
+   "entrances": 21,
+   "address": "г. Алматы, р. Жетысу, пр. Суюнбая, д. 15",
+   "url": "https://developers.kz/market/zhk-rams-saiahat"
+  },
+  {
+   "slug": "zhk-dream-city-tech-d",
+   "name": "Dream City Tech D",
+   "lat": 43.305475,
+   "lon": 77.01592,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Tech D\"",
+     "sold": 0,
+     "planned": "2027-08-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 4,
+   "houses": null,
+   "entrances": 13,
+   "address": "г. Алматы, р. Медеу, тр. Кульджинский, уч. 80/2",
+   "url": "https://developers.kz/market/zhk-dream-city-tech-d"
+  },
+  {
+   "slug": "zhk-arena-city-park-e",
+   "name": "Arena City Park E",
+   "lat": 43.275424,
+   "lon": 76.819282,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Park E\"",
+     "sold": 56.5,
+     "planned": "2027-10-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 6,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Алатау, мкр. Дарабоз, уч. 143",
+   "url": "https://developers.kz/market/zhk-arena-city-park-e"
+  },
+  {
+   "slug": "zhk-1st-by-bi",
+   "name": "1st by BI",
+   "lat": 43.194289,
+   "lon": 76.874192,
+   "objects": [
+    {
+     "obj": "ЖК \"1st by BI\"",
+     "sold": 28.6,
+     "planned": "2027-08-02",
+     "start": "2025-12-02"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 3,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Бостандык, пр. Аль-Фараби, уч.196/3",
+   "url": "https://developers.kz/market/zhk-1st-by-bi"
+  },
+  {
+   "slug": "zhk-mzhk-diamond",
+   "name": "МЖК DIAMOND",
+   "lat": 43.20175,
+   "lon": 76.895692,
+   "objects": [
+    {
+     "obj": "МЖК \"DIAMOND\"",
+     "sold": 20.3,
+     "planned": "2027-09-30",
+     "start": "2025-11-04"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 9,
+   "houses": null,
+   "entrances": 15,
+   "address": "г. Алматы, р. Бостандык, мкр. ул. Могилевская, уч. 20, ул. Дружбы уч. 20, д. 0",
+   "url": "https://developers.kz/market/zhk-mzhk-diamond"
+  },
+  {
+   "slug": "zhk-jibek-joly-b",
+   "name": "JIBEK JOLY - B",
+   "lat": 43.235058,
+   "lon": 76.790249,
+   "objects": [
+    {
+     "obj": "ЖК \"JIBEK JOLY - B\"",
+     "sold": 46.6,
+     "planned": "2027-06-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Алатау, пр. Райымбек, уч. 535/2",
+   "url": "https://developers.kz/market/zhk-jibek-joly-b"
+  },
+  {
+   "slug": "zhk-jibek-joly-a-c",
+   "name": "JIBEK JOLY - A, C",
+   "lat": 43.235386,
+   "lon": 76.79173,
+   "objects": [
+    {
+     "obj": "ЖК \"JIBEK JOLY - A, C\"",
+     "sold": 43.2,
+     "planned": "2027-10-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 13,
+   "address": "г. Алматы, р. Алатау, пр. Райымбек, уч. 535/2",
+   "url": "https://developers.kz/market/zhk-jibek-joly-a-c"
+  },
+  {
+   "slug": "zhk-status-2-0",
+   "name": "Status 2.0",
+   "lat": 43.247707,
+   "lon": 76.907365,
+   "objects": [
+    {
+     "obj": "ЖК \"Status 2.0\"",
+     "sold": 6.3,
+     "planned": "2026-10-21",
+     "start": "2025-10-21"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 2,
+   "address": "г. Алматы, р. Алмалы, ул. Нурмакова, д. 148",
+   "url": "https://developers.kz/market/zhk-status-2-0"
+  },
+  {
+   "slug": "zhk-arena-city-balance-d",
+   "name": "Arena City Balance D",
+   "lat": 43.272991,
+   "lon": 76.8102,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Balance D\"",
+     "sold": 43.4,
+     "planned": "2027-08-18",
+     "start": "2025-12-18"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 11,
+   "address": "г. Алматы, р. Алатау, мкр. Гажайып, уч. 10",
+   "url": "https://developers.kz/market/zhk-arena-city-balance-d"
+  },
+  {
+   "slug": "zhk-mangilik",
+   "name": "Mangilik",
+   "lat": 43.257714,
+   "lon": 76.898863,
+   "objects": [
+    {
+     "obj": "ЖК \"Mangilik\"",
+     "sold": 1.5,
+     "planned": "2026-11-14",
+     "start": "2025-11-14"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 16,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Алмалы, ул. Ауэзова, д. 3Г",
+   "url": "https://developers.kz/market/zhk-mangilik"
+  },
+  {
+   "slug": "zhk-dream-city-eco-f",
+   "name": "Dream City Eco F",
+   "lat": 43.30647,
+   "lon": 76.994612,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco F\"",
+     "sold": 29.6,
+     "planned": "2027-11-17",
+     "start": "2025-12-17"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 716 /20",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-f"
+  },
+  {
+   "slug": "zhk-dream-city-eco-g",
+   "name": "Dream City Eco G",
+   "lat": 43.306818,
+   "lon": 76.994913,
+   "objects": [
+    {
+     "obj": "ЖК \"Dream City Eco G\"",
+     "sold": 39.8,
+     "planned": "2027-11-17",
+     "start": "2025-12-17"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, уч. 716 /20",
+   "url": "https://developers.kz/market/zhk-dream-city-eco-g"
+  },
+  {
+   "slug": "zhk-olympic-park",
+   "name": "Olympic Park",
+   "lat": 43.253752,
+   "lon": 76.816685,
+   "objects": [
+    {
+     "obj": "ЖК \"Olympic Park\"",
+     "sold": 0.7,
+     "planned": "2026-11-05",
+     "start": "2025-10-06"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Нуркент, уч.184",
+   "url": "https://developers.kz/market/zhk-olympic-park"
+  },
+  {
+   "slug": "zhk-mangilik-4",
+   "name": "Mangilik 4",
+   "lat": 43.257682,
+   "lon": 76.900005,
+   "objects": [
+    {
+     "obj": "ЖК \"Mangilik 4\"",
+     "sold": 5.8,
+     "planned": "2027-10-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Алмалы, ул. Ауэзова, уч. 3/14",
+   "url": "https://developers.kz/market/zhk-mangilik-4"
+  },
+  {
+   "slug": "zhk-mzhk-parasat-2-iii",
+   "name": "МЖК \"Parasat 2\" III",
+   "lat": 43.298096,
+   "lon": 76.979721,
+   "objects": [
+    {
+     "obj": "МЖК \"Parasat 2\" III-2",
+     "sold": 54.7,
+     "planned": "2027-05-17",
+     "start": "2026-03-17"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 2,
+   "address": "г. Алматы, р. Турксиб, ул. ПК им. Д.А. Кунаева, уч. 189/10",
+   "url": "https://developers.kz/market/zhk-mzhk-parasat-2-iii"
+  },
+  {
+   "slug": "zhk-jar-jar-3",
+   "name": "Jar-Jar 3",
+   "lat": 43.263214,
+   "lon": 76.873328,
+   "objects": [
+    {
+     "obj": "ЖК \"Jar-Jar 3\"",
+     "sold": 3.5,
+     "planned": "2027-11-22",
+     "start": "2025-12-22"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 10,
+   "address": "г. Алматы, р. Алатау, ул. Фадеева, д. 38",
+   "url": "https://developers.kz/market/zhk-jar-jar-3"
+  },
+  {
+   "slug": "zhk-tauken-residences",
+   "name": "Tauken Residences",
+   "lat": 43.215623,
+   "lon": 76.934488,
+   "objects": [
+    {
+     "obj": "ЖК \"Tauken Residences\"",
+     "sold": 0,
+     "planned": "2027-11-26",
+     "start": "2025-12-26"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 3,
+   "houses": null,
+   "entrances": 17,
+   "address": "г. Алматы, р. Медеу, ул. Н. Қаппаров, уч. 300/2",
+   "url": "https://developers.kz/market/zhk-tauken-residences"
+  },
+  {
+   "slug": "zhk-aqqu",
+   "name": "Aqqu",
+   "lat": 43.239693,
+   "lon": 76.872851,
+   "objects": [
+    {
+     "obj": "ЖК \"Aqqu\"",
+     "sold": 10.3,
+     "planned": "2028-02-07",
+     "start": "2026-04-07"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алмалы, ул. Тлендиева, д. 209",
+   "url": "https://developers.kz/market/zhk-aqqu"
+  },
+  {
+   "slug": "zhk-turar",
+   "name": "Turar",
+   "lat": 43.297624,
+   "lon": 76.995417,
+   "objects": [
+    {
+     "obj": "ЖК \"Turar\"",
+     "sold": 14.7,
+     "planned": "2026-12-31",
+     "start": "2025-09-19"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Турксиб, мкр. Кайрат, д. 115",
+   "url": "https://developers.kz/market/zhk-turar"
+  },
+  {
+   "slug": "zhk-ansar",
+   "name": "ANSAR",
+   "lat": 43.271069,
+   "lon": 76.942304,
+   "objects": [
+    {
+     "obj": "ЖК \"ANSAR\"",
+     "sold": 8.6,
+     "planned": "2027-12-19",
+     "start": "2026-06-19"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 5,
+   "address": "г. Алматы, р. Жетысу, ул. Панфилова, д. 27",
+   "url": "https://developers.kz/market/zhk-ansar"
+  },
+  {
+   "slug": "zhk-saulet-3",
+   "name": "Saulet 3",
+   "lat": 43.268964,
+   "lon": 76.921147,
+   "objects": [
+    {
+     "obj": "ЖК \"Saulet 3\"",
+     "sold": 21.3,
+     "planned": "2028-05-25",
+     "start": "2026-06-10"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 13,
+   "address": "г. Алматы, р. Жетысу, пр. Райымбека, уч. 219Б",
+   "url": "https://developers.kz/market/zhk-saulet-3"
+  },
+  {
+   "slug": "zhk-vertex-garden",
+   "name": "VERTEX GARDEN",
+   "lat": 43.258972,
+   "lon": 76.978728,
+   "objects": [
+    {
+     "obj": "ЖК \"VERTEX GARDEN\"",
+     "sold": 0,
+     "planned": "2026-12-01",
+     "start": "2026-03-11"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 5,
+   "houses": null,
+   "entrances": 4,
+   "address": "г.Алматы, Медеуский район, микрорайон Кок-Тобе, улица Талгат Бигелдинов,, д. 138",
+   "url": "https://developers.kz/market/zhk-vertex-garden"
+  },
+  {
+   "slug": "zhk-arena-city-life-d",
+   "name": "Arena City Life D",
+   "lat": 43.256995,
+   "lon": 76.810795,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Life D\"",
+     "sold": 6,
+     "planned": "2028-07-05",
+     "start": "2026-08-05"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Ботакоз, уч. 17",
+   "url": "https://developers.kz/market/zhk-arena-city-life-d"
+  },
+  {
+   "slug": "zhk-arena-city-sport-h",
+   "name": "Arena City Sport H",
+   "lat": 43.27137,
+   "lon": 76.802706,
+   "objects": [
+    {
+     "obj": "ЖК \"Arena City Sport H\"",
+     "sold": 25.5,
+     "planned": "2028-07-05",
+     "start": "2026-08-05"
+    }
+   ],
+   "cls": "малогабаритное",
+   "floors": 6,
+   "houses": null,
+   "entrances": 9,
+   "address": "г. Алматы, р. Алатау, мкр. Акмаржан, уч. 25",
+   "url": "https://developers.kz/market/zhk-arena-city-sport-h"
+  },
+  {
+   "slug": "zhk-taulan",
+   "name": "TAULAN",
+   "lat": 43.261206,
+   "lon": 76.899684,
+   "objects": [
+    {
+     "obj": "ЖК \"TAULAN\" (пятна 31-33)",
+     "sold": 22.6,
+     "planned": "2031-08-15",
+     "start": "2025-12-15"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 15,
+   "houses": null,
+   "entrances": 3,
+   "address": "г. Алматы, р. Алмалы, пр. Райымбека, д. 210А",
+   "url": "https://developers.kz/market/zhk-taulan"
+  },
+  {
+   "slug": "zhk-mzhk-zamandas",
+   "name": "МЖК Zamandas",
+   "lat": 43.22004,
+   "lon": 76.880822,
+   "objects": [
+    {
+     "obj": "МЖК \"Zamandas\"",
+     "sold": 1.7,
+     "planned": "2028-01-01",
+     "start": "2026-06-01"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 4,
+   "address": "г. Алматы, р. Ауэзов, ул. Навои, д. 4",
+   "url": "https://developers.kz/market/zhk-mzhk-zamandas"
+  },
+  {
+   "slug": "zhk-qaharman-2",
+   "name": "Qaharman 2",
+   "lat": 43.256581,
+   "lon": 76.816878,
+   "objects": [
+    {
+     "obj": "ЖК \"Qaharman 2\"",
+     "sold": 1.3,
+     "planned": "2027-11-24",
+     "start": "2025-12-24"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Алатау, мкр. Нуркент, уч. 105",
+   "url": "https://developers.kz/market/zhk-qaharman-2"
+  },
+  {
+   "slug": "zhk-mangilik-5",
+   "name": "Mangilik-5",
+   "lat": 43.257549,
+   "lon": 76.900123,
+   "objects": [
+    {
+     "obj": "ЖК \"Mangilik-5\"",
+     "sold": 0.5,
+     "planned": "2027-11-30",
+     "start": "2025-12-31"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 12,
+   "houses": null,
+   "entrances": 8,
+   "address": "г. Алматы, р. Алмалы, ул. Ауэзова, д. ЗГ",
+   "url": "https://developers.kz/market/zhk-mangilik-5"
+  },
+  {
+   "slug": "zhk-only-u",
+   "name": "Only U",
+   "lat": 43.213652,
+   "lon": 76.89845,
+   "objects": [
+    {
+     "obj": "ЖК \"Only U\"",
+     "sold": 12,
+     "planned": "2028-03-28",
+     "start": "2026-09-28"
+    }
+   ],
+   "cls": "бизнес",
+   "floors": 9,
+   "houses": null,
+   "entrances": 6,
+   "address": "г. Алматы, р. Бостандык, пр. Е. Серкебаев, д. 56",
+   "url": "https://developers.kz/market/zhk-only-u"
+  },
+  {
+   "slug": "zhk-taumura",
+   "name": "TAUMURA",
+   "lat": 43.209731,
+   "lon": 76.878086,
+   "objects": [
+    {
+     "obj": "ЖК \"TAUMURA\"",
+     "sold": 4.5,
+     "planned": "2028-04-22",
+     "start": "2026-09-21"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 9,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Ауэзов, ул. Сулейменова, уч. 33, 39",
+   "url": "https://developers.kz/market/zhk-taumura"
+  },
+  {
+   "slug": "zhk-tumanbay-moldagalyev",
+   "name": "Tumanbay Moldagalyev",
+   "lat": 43.332873,
+   "lon": 76.950023,
+   "objects": [
+    {
+     "obj": "ЖК \"Tumanbay Moldagalyev\" (2 очередь)",
+     "sold": 0,
+     "planned": "2028-01-14",
+     "start": "2026-10-14"
+    },
+    {
+     "obj": "ЖК \"Tumanbay Moldagalyev\" (1 очередь)",
+     "sold": 0,
+     "planned": "2028-01-14",
+     "start": "2026-10-14"
+    },
+    {
+     "obj": "ЖК \"Tumanbay Moldagalyev\" (3 очередь)",
+     "sold": 0,
+     "planned": "2028-01-14",
+     "start": "2026-10-14"
+    },
+    {
+     "obj": "ЖК \"Tumanbay Moldagalyev\" (4 очередь)",
+     "sold": 0,
+     "planned": "2028-01-14",
+     "start": "2026-10-14"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 5,
+   "houses": 4,
+   "entrances": 16,
+   "address": "г. Алматы, р. Турксиб, ул. Спартака, уч. 16",
+   "url": "https://developers.kz/market/zhk-tumanbay-moldagalyev"
+  },
+  {
+   "slug": "zhk-maxima-city-kazsmu-2",
+   "name": "Maxima city",
+   "lat": 43.264452,
+   "lon": 76.897795,
+   "objects": [
+    {
+     "obj": "ЖК \"Maxima city\" (5 очередь)",
+     "sold": 0,
+     "planned": "2027-10-17",
+     "start": "2026-10-17"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 7,
+   "address": "г. Алматы, р. Жетысу, ул. Боткина, уч. 9/1",
+   "url": "https://developers.kz/market/zhk-maxima-city-kazsmu-2"
+  },
+  {
+   "slug": "zhk-buta-meken",
+   "name": "BUTA Meken",
+   "lat": 43.23888,
+   "lon": 76.795624,
+   "objects": [
+    {
+     "obj": "BUTA Meken",
+     "sold": 1.7,
+     "planned": "2028-10-22",
+     "start": "2026-10-22"
+    }
+   ],
+   "cls": "комфорт",
+   "floors": 5,
+   "houses": null,
+   "entrances": 43,
+   "address": "г.Алматы, Алатауский район, микрорайон Теректи, улица Шарайна, участок 111/1",
+   "url": "https://developers.kz/market/zhk-buta-meken"
+  },
+  {
+   "slug": "zhk-hayat-arena",
+   "name": "HAYAT ARENA",
+   "lat": 43.289108,
+   "lon": 76.995921,
+   "objects": [
+    {
+     "obj": "ЖК \"HAYAT ARENA\"",
+     "sold": 0,
+     "planned": "2026-12-29",
+     "start": "2025-12-29"
+    }
+   ],
+   "cls": "эконом",
+   "floors": 9,
+   "houses": null,
+   "entrances": 20,
+   "address": "г. Алматы, р. Медеу, ул. Халиуллина, уч. 132, 136",
+   "url": "https://developers.kz/market/zhk-hayat-arena"
+  }
+ ]
+}

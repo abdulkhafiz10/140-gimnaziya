@@ -1,0 +1,14 @@
+{
+  "name": "almaty-school-forecast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Прогноз дефицита школьных мест в Алматы с картой и ИИ-ассистентом",
+  "scripts": {
+    "start": "node server.js",
+    "scrape": "node scripts/scrape_krisha.js",
+    "build-data": "node scripts/build_data.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

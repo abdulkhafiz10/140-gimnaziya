@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школьные места Алматы: прогноз</title>
+<meta name="claude:search" content="Сервис прогноза дефицита мест в школах Алматы по районам: карта 2ГИС с районами, школами и строящимися ЖК, рейтинг где строить школу, анализ 2022–2026, проверка для родителей и ИИ-ассистент, который отвечает на вопросы по данным. Похоже на аналитическую панель городского планирования.">
+<link rel="stylesheet" href="vendor/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: городская аналитическая служба — спокойно, точно, с ответом «что делать».
+   IDEA: рабочее место планировщика: навигация по разделам, карта как главный инструмент, ассистент рядом.
+   PICTURE: карта 2ГИС с районами, школами и стройками; ассистент выезжает справа.
+   COLOUR and TYPE: тёмно-бирюзовая шапка #0c3b38, светлый фон, акцент #12a594, шкала загрузки зелёный→красный; Inter.
+   LAYOUT: шапка с разделами → панель года/сценария → экран раздела; кнопка ассистента всегда в углу. */
+:root{color-scheme:light;--bg:#f2f5f7;--card:#fff;--ink:#121a22;--mut:#5c6b7a;--line:#e2e8ee;--brand:#0c3b38;--brand2:#12a594;--acc:#0b6e69;--bad:#d7301f;--zhk:#e07a10;--sh:0 1px 2px #0f172a0d,0 4px 16px #0f172a0a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(24px,3vw,36px)}h2{font-size:clamp(21px,2.2vw,26px)}h3{font-size:18px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(2.5vw,14px)}
+button,select,input,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid #f5b83d;outline-offset:2px}
+/* шапка */
+.top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:1000}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.brand small{display:block;font-weight:500;font-size:12px;color:#9fd8cf}
+nav.tabs{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:#cfe7e3;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:500;font-size:15px;white-space:nowrap}
+nav.tabs a:hover{background:#ffffff14;color:#fff}
+nav.tabs a[aria-current=page]{background:#fff;color:var(--brand);font-weight:600}
+.askbtn{display:flex;align-items:center;gap:8px;background:var(--brand2);color:#fff;border:0;border-radius:10px;min-height:42px;padding:0 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.askbtn:hover{filter:brightness(1.08)}
+/* панель года */
+.tool{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:62px;z-index:999}
+.tool .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:60px;padding-top:8px;padding-bottom:8px}
+.yv{font-size:24px;font-weight:800;white-space:nowrap;width:4.4em}
+.yr{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.yr input{flex:1}
+input[type=range]{height:32px;accent-color:var(--acc)}
+.btn{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:500}
+.btn:hover{background:#f6f8fa}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.seg button{border:0;background:transparent;min-height:40px;padding:0 14px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.src-badge{font-size:12px;color:#0b5a3a;background:#dff3e8;border-radius:99px;padding:4px 10px;white-space:nowrap}
+/* разделы */
+.view{display:none;padding:22px 0 40px}.view.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.head p{color:var(--mut);margin:6px 0 0;max-width:78ch;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.pad{padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:14px 16px;display:flex;gap:12px;align-items:center}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#e6f4f2;color:var(--acc)}
+.kpi .ic.red{background:#fde8e5;color:var(--bad)}
+.kpi b{display:block;font-size:clamp(20px,2.2vw,28px);line-height:1.15;white-space:nowrap;font-weight:800}
+.kpi span{color:var(--mut);font-size:13px;line-height:1.3;display:block}
+.kpi b.bad{color:var(--bad)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.mapcard{overflow:hidden}
+#lmap{height:calc(100vh - 330px);min-height:440px;max-height:760px;background:#e9eef2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.side .sub{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut);line-height:1.3}
+.stat b{display:block;font-size:18px;color:var(--ink);white-space:nowrap;margin-bottom:2px}
+.fig{position:relative;height:180px;margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:5px 8px;border-radius:6px;white-space:nowrap;display:none}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:4px}.keys i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:4px}
+.zl{list-style:none;padding:0;margin:12px 0 0;font-size:14px}.zl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.zl span:last-child{color:var(--mut);white-space:nowrap;text-align:right}
+.tagr,.tage{font-size:11px;font-weight:600;border-radius:99px;padding:1px 7px;margin-left:6px;white-space:nowrap}.tagr{background:#dff3e8;color:#0b5a3a}.tage{background:#fff1d6;color:#8a5a00}
+details.params{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.params label{display:block;font-size:14px;color:var(--mut);margin-top:8px}.params output{float:right;color:var(--ink);font-weight:600}.params input[type=range]{width:100%}
+.chk{display:flex!important;gap:8px;align-items:center;min-height:44px}
+.askd{margin-top:12px;width:100%;justify-content:center}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;font-weight:600;color:var(--mut);text-transform:none;background:#f8fafb}.n{text-align:right;white-space:nowrap}
+#rank tbody tr{cursor:pointer}#rank tbody tr:hover{background:#f7fafb}
+.pill{display:inline-block;min-width:54px;text-align:center;padding:2px 8px;border-radius:99px;font-size:13px;font-weight:600;color:#fff}
+.urgent{color:var(--bad);font-weight:700}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.form{display:grid;gap:14px;max-width:440px}.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+select{min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.verdict{border-radius:14px;padding:20px;background:var(--bg);border-left:6px solid}.verdict b{font-size:26px;display:block;margin:2px 0 6px}
+.note{font-size:13px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.hb .t{height:16px;background:var(--bg);border-radius:4px;position:relative;overflow:hidden}.hb .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.hb .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.finding{padding:18px;border-radius:16px;background:var(--brand);color:#e6f4f2}.finding b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.meth li{margin:6px 0;max-width:86ch}.src li{font-size:14px;margin:4px 0}.src a,.meth a{color:var(--acc)}
+footer{padding:10px 0 40px;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}
+/* карта */
+.lbl{background:none;border:0}.lbl div{transform:translate(-50%,-50%);text-align:center;font-weight:700;font-size:12px;line-height:1.2;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+.lbl div span{display:block;font-size:15px}
+.leaflet-tooltip.tt{font:14px/1.45 Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;box-shadow:0 6px 20px #0003}
+.leaflet-container{font-family:Inter,sans-serif}
+.near .lbl{display:none}.close .tt-d{display:none}
+.maphint{background:#fffffff0;border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002;max-width:260px}
+.pop .leaflet-popup-content{font:14px/1.45 Inter,sans-serif;margin:12px 14px}.pop-k{font-size:12px;font-weight:600;color:var(--acc)}
+.pop-t{font-weight:700;font-size:16px;margin:2px 0}.pop-d{margin:8px 0;padding-top:8px;border-top:1px solid var(--line)}.pop a{font-weight:600;color:var(--acc)}
+.leaflet-control-layers{border-radius:10px!important;font:14px Inter,sans-serif}
+/* ассистент */
+.fab{position:fixed;right:20px;bottom:20px;z-index:1200;box-shadow:0 8px 24px #0c3b3855;border-radius:99px;min-height:52px;padding:0 20px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);z-index:1300;box-shadow:-12px 0 40px #0f172a26;display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s ease}
+.dh{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.dh b{display:block}.dh small{color:#9fd8cf;font-size:12px}.dh .x{margin-left:auto;background:#ffffff1a;color:#fff;border:0;border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:20px}
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{max-width:92%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.a p{margin:0 0 8px}.msg.a p:last-child{margin:0}.msg.a ul{margin:4px 0 8px;padding-left:20px}
+.msg.err{background:#fde8e5;border-color:#f5c2bb;color:#7a1d10}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.aitool{align-self:flex-start;font-size:13px;color:var(--mut);background:#f3f6f8;border:1px dashed var(--line);border-radius:99px;padding:4px 12px 4px 10px}
+.aitool::before{content:"⚙ ";color:var(--acc)}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-size:14px;cursor:pointer;text-align:left;min-height:40px}
+.chips button:hover{border-color:var(--brand2);color:var(--acc)}
+.din{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.din textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;max-height:140px}
+.din button{background:var(--acc);color:#fff;border:0;border-radius:12px;width:48px;cursor:pointer;flex:none}
+.din button:disabled{opacity:.5;cursor:default}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}.typing i{animation:none}}
+@media(max-width:1060px){.mapgrid{grid-template-columns:minmax(0,1fr)}.cards3,.findings{grid-template-columns:minmax(0,1fr)}#lmap{height:58vh}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.top .wrap{gap:8px;padding-top:8px;padding-bottom:8px}nav.tabs{order:3;flex-basis:100%}.tool{top:104px}html{scroll-padding-top:180px}.askbtn.top-ask span{display:none}.src-badge{display:none}table{font-size:13px}th,td{padding:9px 7px}.hide-s{display:none}.lbl div{font-size:10px}.lbl div span{font-size:12px}.kpi .ic{display:none}.yr{flex-basis:100%}.yv{font-size:20px;width:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#map">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#12a594"/><path d="M8 15 17 9l9 6v10H8z" fill="#fff"/><rect x="14.5" y="18" width="5" height="7" rx="1" fill="#12a594"/><circle cx="17" cy="14.5" r="1.8" fill="#12a594"/></svg>
+    <span>Школьные места Алматы<small>прогноз до 2035/36</small></span>
+  </a>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#map">Карта</a><a href="#build">Где строить</a><a href="#analysis">Анализ</a><a href="#parents">Родителям</a><a href="#method">Методика</a>
+  </nav>
+  <button class="askbtn top-ask" type="button" data-ask><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>ИИ-ассистент</span></button>
+</div></header>
+
+<div class="tool"><div class="wrap">
+  <div class="yr"><span class="yv" id="yv"></span><input id="year" type="range" min="2025" max="2035" value="2029" aria-label="Учебный год прогноза"><button class="btn" id="play" type="button">▶ Пуск</button></div>
+  <div class="seg" id="scen" role="group" aria-label="Сценарий"><button type="button" data-s="low" aria-pressed="false">Мягкий</button><button type="button" data-s="base" aria-pressed="true">Базовый</button><button type="button" data-s="high" aria-pressed="false">Жёсткий</button></div>
+  <span class="src-badge">данные: БНС · Krisha · акимат · OSM</span>
+</div></div>
+
+<main class="wrap">
+  <!-- КАРТА -->
+  <section class="view on" id="v-map" aria-labelledby="title">
+    <div class="head"><div><h1 id="title"></h1><p>Фактический рост детей по районам (БНС), строящиеся ЖК (Krisha и реестр долевого строительства) и места в школах. Места — расчётные (школьники − дефицит): официальный дефицит известен только по 2 районам из 8. Наведите на район; приблизьте карту, чтобы увидеть дома, школы и стройки.</p></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="mapgrid">
+      <div class="card mapcard"><div id="lmap" role="region" aria-label="Карта районов Алматы"></div><div class="legend" id="legend"></div></div>
+      <aside class="card pad side">
+        <div id="panel" aria-live="polite"></div>
+        <button class="askbtn askd" type="button" data-ask="district">Спросить ассистента об этом районе</button>
+        <details class="params">
+          <summary>Параметры модели</summary>
+          <label>Детей 0–15 лет на 1 новую квартиру <output id="kv"></output><input id="k" type="range" min="0.1" max="1" step="0.01"></label>
+          <label>Рождаемость: изменение к тренду, в год <output id="bv"></output><input id="b" type="range" min="-0.03" max="0.03" step="0.005" value="0"></label>
+          <label>Задержка сдачи ЖК, лет <output id="dv"></output><input id="d" type="range" min="0" max="3" step="1" value="0"></label>
+          <label>Сохранение роста района из года в год <output id="mv"></output><input id="damp" type="range" min="0.5" max="1" step="0.05" value="0.85"></label>
+          <label class="chk"><input type="checkbox" id="plan" checked> Учесть 8 школ на 11 050 мест к 1 сентября 2026</label>
+        </details>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ГДЕ СТРОИТЬ -->
+  <section class="view" id="v-build" aria-labelledby="rankTitle">
+    <div class="head"><div><h2 id="rankTitle">Где строить следующую школу</h2><p>Свободные места соседних районов закрывают до 30% дефицита. Школа строится около 3 лет, поэтому решение нужно принять за 3 года до дефицита. Нажмите на строку, чтобы открыть район на карте.</p></div></div>
+    <div class="card"><div class="scroll"><table id="rank"></table></div></div>
+    <div class="cards3" style="margin-top:16px" id="buildCards"></div>
+    <div class="head" style="margin-top:28px"><div><h2 id="siteTitle">Рекомендуемые зоны для поиска участков под школы</h2><p>Алгоритм перебирает точки города (сетка 400 м) и жадно выбирает те, где новая школа на 1 500 мест заберёт больше всего учеников из самых перегруженных школ в радиусе 1,5 км. Нагрузка школ — по паспортам my.edu.kz с учётом прогноза роста района. <b>Точка — не участок, а центр зоны поиска.</b> Парки, вода и русла рек, леса и кладбища по OpenStreetMap исключены, но свободна ли земля и нет ли там домов, по открытым данным проверить нельзя — участок подбирает акимат. Расстояние считается по прямой, а не по улицам. Рост учеников района применяется ко всем его школам одинаково, хотя школа рядом с новым большим ЖК вырастет сильнее, чем в старом квартале.</p><p class="note" id="siteMask"></p></div><button class="askbtn" type="button" id="showSites">Показать на карте</button></div>
+    <div class="cards3" id="siteCards"></div>
+  </section>
+
+  <!-- АНАЛИЗ -->
+  <section class="view" id="v-analysis">
+    <div class="head"><div><h2>Что происходило в 2022–2026 годах</h2><p>Только фактические данные: БНС, официальные заявления акимата и управления образования, каталог Krisha. Источники — в разделе «Методика».</p></div></div>
+    <div class="cards3">
+      <div class="card pad"><h3>Дефицит мест в городе</h3><p class="note">официальные заявления</p><div id="aDef"></div></div>
+      <div class="card pad"><h3>Прирост детей 0–15 лет</h3><p class="note">БНС, начало 2023 → начало 2025</p><div id="aKids"></div></div>
+      <div class="card pad"><h3>Квартиры в ЖК по году сдачи</h3><p class="note">Krisha и реестр долевого строительства</p><div id="aApt"></div></div>
+    </div>
+    <div class="findings" id="aText"></div>
+  </section>
+
+  <!-- РОДИТЕЛЯМ -->
+  <section class="view" id="v-parents">
+    <div class="head"><div><h2>Будет ли место в школе рядом с домом</h2><p>Выберите район, где хотите купить квартиру, и учебный год, когда ребёнок пойдёт в 1 класс. Чтобы узнать, к какой школе прикреплён конкретный дом (микроучасток), приблизьте карту и щёлкните по нему.</p></div></div>
+    <div class="two">
+      <div class="card pad"><form class="form" id="pform" onsubmit="return false">
+        <label>Район<select id="pm"></select></label>
+        <label>Ребёнок пойдёт в 1 класс в<select id="py"></select></label>
+        <button class="askbtn" type="button" data-ask="parents" style="justify-content:center">Задать вопрос ассистенту</button>
+      </form></div>
+      <div id="pout"></div>
+    </div>
+  </section>
+
+  <!-- МЕТОДИКА -->
+  <section class="view meth" id="v-method">
+    <div class="head"><div><h2>Как считает модель</h2></div></div>
+    <div class="two">
+      <div class="card pad"><ul>
+        <li><b>Дети 0–15 лет</b> в 2025 году — факт БНС по каждому району. Рост в год — фактический за 2023–2025; дальше он затухает (параметр «сохранение роста»): рождаемость в Алматы падает (−6,6% родившихся за январь–октябрь 2025), свободная земля застраивается.</li>
+        <li><b>Новостройки</b>: квартиры строящихся ЖК с Krisha по годам сдачи очередей. Если ЖК есть в официальном реестре долевого строительства, срок ввода берётся из реестра (по каждой очереди). ЖК из реестра, которых нет на Krisha, добавлены с оценкой числа квартир по этажности и числу подъездов. Дети въезжают постепенно: 35% в год сдачи, ещё 40% через год, остальные через два года.</li>
+        <li><b>Школьники</b> = дети 0–15 × <span id="mPerKid"></span> (314 345 учеников гос. школ / 614 487 детей 0–15 по городу).</li>
+        <li><b>Места в школах вычислены, а не измерены.</b> Места = школьники − дефицит. Официальный районный дефицит есть только у 2 районов из 8: Алатауский — 5 368 (июнь 2026), Наурызбайский — более 4 000 (аким района, 29.04.2026; в расчёте 4 000). У остальных 6 районов дефицит — наша оценка. Остаток городского дефицита 29 735 распределён по остальным районам пропорционально реальной перегрузке их государственных школ по паспортам my.edu.kz: сколько учеников сверх 1,68 × проектной мощности. Мощность в паспорте — на одну смену, а множитель подобран так, чтобы сумма по городу совпала с официальными 29 735 (см. «Что значит загрузка школы»).</li>
+        <li><b>Список школ и микроучастки</b> — публичные карты микроучастков Алматы в Яндекс Конструкторе (обновлены в октябре–ноябре 2026): 230 гос. школ, частные школы и 331 закреплённая территория с указанием школы по языку обучения.</li>
+        <li><b>Паспорта школ</b> (my.edu.kz): проектная мощность, число учеников и смен; сопоставлены со списком по номеру школы и расстоянию. На карте школа окрашена по своей загрузке (серая — паспорт не найден); щёлкните по ней, чтобы увидеть цифры. Год данных в паспортах не указан.</li>
+        <li><b>8 новых школ к 1 сентября 2026</b> (11 050 мест, акимат): Жетысуский 1 200, Турксибский 6 100, Алатауский 3 750.</li>
+        <li><b>Сценарии</b>: мягкий — рост ×0,7, коэффициент ×0,8, ЖК опаздывают на год; жёсткий — рост ×1,3, коэффициент ×1,2.</li>
+        <li><b>ИИ-ассистент — агент с инструментами.</b> На вопрос «что будет, если ЖК задержат на 2 года?» он сам вызывает модель прогноза с новыми параметрами и отвечает по результату. Инструменты: пересчитать прогноз (сценарий, год, задержка ЖК, рождаемость, школы 2026), найти школу по номеру, сравнить районы, подобрать места для новых школ. Под ответом видно, какой инструмент он вызвал. Цифры берутся из той же модели, что на странице; ассистент различает факт, оценку и прогноз.</li>
+      </ul></div>
+      <div class="card pad"><h3>Гипотеза «дети приходят из новостроек»</h3><div id="mCalib"></div></div>
+    </div>
+    <div class="card pad" style="margin-top:16px"><h3>Проверка на прошлом</h3><div id="mBack"></div></div>
+    <div class="card pad" style="margin-top:16px"><h3>Что значит загрузка школы</h3><div id="mCap"></div></div>
+    <div class="card pad" style="margin-top:16px"><h3>ML-модель на уровне школ</h3><div id="mML"><p class="mut">Результаты появятся после запуска scripts/train_ml.py.</p></div></div>
+    <div class="card pad" style="margin-top:16px"><h3>Ограничения, которые мы знаем</h3><ul style="margin:0;padding-left:20px">
+      <li><b>Места в школах по районам вычислены</b>, а не измерены; официальный районный дефицит есть только у 2 районов из 8.</li>
+      <li><b>Рост учеников района применяется ко всем его школам одинаково.</b> Школа рядом с новым большим ЖК вырастет сильнее, чем школа в старом квартале, а модель этого не различает. ML-модель ниже — первый шаг к прогнозу по школам, но пока она объясняет загрузку слабо.</li>
+      <li><b>Зоны поиска участков — не участки.</b> Парки, вода и леса по OpenStreetMap исключены, но свободна ли земля, не проверялось; расстояние до школ — по прямой, а не по улицам.</li>
+      <li><b>Затухание роста 0,85 — допущение</b>, на горизонте одного года оно точность не улучшает (см. «Проверка на прошлом»).</li>
+      <li><b>Паспорта my.edu.kz без даты</b>: год данных о мощности и учениках неизвестен; у 44 гос. школ паспорта нет, у нескольких цифры неправдоподобны и исключены.</li>
+    </ul></div>
+    <div class="card pad" style="margin-top:16px"><h3>Факты из новостей, извлечённые ИИ</h3><div id="mFacts"><p class="mut">Таблица появится после запуска scripts/extract_facts.js.</p></div></div>
+    <div class="card pad" style="margin-top:16px"><h3>Источники</h3><ul class="src" id="sources"></ul></div>
+  </section>
+  <footer>Карта © 2ГИС, подложка © Esri. Границы районов, сведения о зданиях © участники OpenStreetMap (ODbL). Школы и микроучастки: карты Яндекс Конструктора; паспорта школ: my.edu.kz. Новостройки: Krisha.kz. Демография: Бюро национальной статистики РК.</footer>
+</main>
+
+<button class="askbtn fab" type="button" data-ask aria-label="Открыть ИИ-ассистента"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Спросить ИИ</button>
+
+<aside class="drawer" id="drawer" aria-label="ИИ-ассистент" aria-hidden="true">
+  <div class="dh">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#12a594"/><path d="M11 13h12M11 18h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M9 25l2-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <div><b>ИИ-ассистент</b><small id="aiStatus">отвечает по данным этой страницы</small></div>
+    <button class="x" type="button" id="closeAi" aria-label="Закрыть">×</button>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="din" id="aiForm"><textarea id="aiInput" rows="1" placeholder="Спросите о школах, районах или прогнозе…" aria-label="Вопрос ассистенту"></textarea><button type="submit" id="aiSend" aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</aside>
+
+<script src="vendor/leaflet.min.js"></script>
+<script src="data/districts.js"></script>
+<script src="data/edu.js"></script>
+<script src="data/real_stats.js"></script>
+<script src="data/model_input.js"></script>
+<script src="model.js"></script>
+<script src="data/facts.js"></script>
+<script src="data/osm_mask.js"></script>
+<script src="data/ml.js"></script>
+<script>
+{
+const {Y0,YN,YEARS,compute,plan}=Model;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("ru-RU"),pct=x=>Math.round(x*100)+"%",yl=t=>`${t}/${String((t+1)%100).padStart(2,"0")}`;
+const STEPS=[[.85,"#1a9850","до 85%"],[1,"#91cf60","85–100%"],[1.15,"#fdae61","100–115%"],[1.3,"#f46d43","115–130%"],[Infinity,"#d73027","больше 130%"]];
+const col=l=>STEPS.find(s=>l<=s[0])[1];
+$("legend").innerHTML="<span>Загрузка школ:</span>"+STEPS.map(s=>`<span><i style="background:${s[1]}"></i>${s[2]}</span>`).join("")+(window.EDU?`<span><i style="background:#fdae61;border-radius:50%;box-shadow:0 0 0 1px #8a97a8"></i>гос. школа (цвет — её загрузка; серая — нет данных)</span><span><i style="background:#7b3fc4;border-radius:50%"></i>частная школа</span>`:`<span><i style="background:#1f4fd8;border-radius:50%"></i>школа</span>`)+`<span><i style="background:var(--zhk);border-radius:50%"></i>строящийся ЖК</span>`;
+
+const I=window.INPUT,C=I.calib;
+let P={k:C.k>=.15&&C.k<=1?+C.k.toFixed(2):.45,b:0,d:0,damp:.85,plan2026:true,perKid:C.perKid,s:"base"},year=2029,sel=null,R=[];
+$("k").value=P.k;
+const at=(x,t)=>x.base[t-Y0];
+
+// ===== разделы (hash)
+const VIEWS=["map","build","analysis","parents","method"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
+  for(const n of VIEWS)$("v-"+n).classList.toggle("on",n===v);
+  for(const a of document.querySelectorAll("nav.tabs a"))a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v),a.getAttribute("href")==="#"+v&&a.setAttribute("aria-current","page");
+  if(v==="map")setTimeout(()=>{map.invalidateSize();if(sel!==null)drawChart()},30);
+  if(v==="build"&&R.length&&!SITES)calcSites();
+  window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+
+// ===== карта
+const map=L.map("lmap",{zoomSnap:.5,maxZoom:18}).fitBounds([[43.13,76.76],[43.40,77.06]]);
+const base2gis=L.tileLayer("https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1",{subdomains:"0123",maxZoom:18,attribution:"Карта © 2ГИС"}).addTo(map);
+const baseEsri=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:18,attribution:"Подложка © Esri"});
+const fillFor=z=>z<=12?.5:z<=13?.38:z<=14?.2:.05;
+const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[e,f]=r[j];if((b>y)!==(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
+const districtAt=ll=>DISTRICTS.findIndex(d=>d.geom.coordinates.some(p=>inRing(ll.lng,ll.lat,p[0])));
+const layers=DISTRICTS.map((d,i)=>{
+  const lay=L.geoJSON(d.geom,{style:{color:"#fff",weight:2,fillOpacity:.5}}).addTo(map);
+  lay.bindTooltip("",{sticky:true,className:"tt tt-d",direction:"top",offset:[0,-8]});
+  lay.on("mouseover",()=>{if(map.getZoom()<15)lay.setStyle({weight:4,color:"#121a22",fillOpacity:Math.min(.7,fillFor(map.getZoom())+.15)})});
+  lay.on("mouseout",()=>style(i));
+  lay.on("click",e=>{L.DomEvent.stopPropagation(e);onClick(e.latlng)});
+  return lay});
+const labels=DISTRICTS.map(d=>L.marker(d.lab,{interactive:false,icon:L.divIcon({className:"lbl",html:"",iconSize:[0,0]})}).addTo(map));
+function style(i){const v=at(R[i],year),z=map.getZoom(),c=col(v.load);layers[i].setStyle({fillColor:c,color:sel===i?"#121a22":z>=15?c:"#fff",weight:sel===i?4:z>=15?3:2,fillOpacity:fillFor(z)})}
+const EDU=window.EDU||null,ZONES=window.ZONES||[];
+const NOCAP="#8a97a8",PRIVC="#7b3fc4";
+const sCol=s=>s.priv?PRIVC:s.cap&&!s.bad?col(s.ld):NOCAP; // загрузка = ученики / (мощность на смену × число смен)
+const byNum=new Map((EDU||[]).filter(s=>!s.priv&&s.num).map(s=>[s.num,s]));
+function schoolCard(s){const l=s.cap?s.ld:null,sh=s.sh||1;
+  return `<div class="pop-k">${s.priv?"Частная школа":"Государственная школа"}${s.cap?" · паспорт my.edu.kz":""}</div><div class="pop-t">${esc(s.full||s.n)}</div>${s.sub?`<div class="note">${esc(s.sub)}</div>`:""}
+  ${s.cap?`<div class="stat" style="margin:8px 0"><div><b>${fmt(s.cap)}</b>мест в смену</div><div><b>${fmt(s.st)}</b>учеников</div><div><b style="color:${l>1.05?"#d73027":"inherit"}">${pct(l)}</b>загрузка ${sh>1?sh+" смен":"смены"}</div></div>
+  <div>${s.sh?`Смен: <b>${s.sh}</b> — вмещает до ${fmt(s.cap*sh)} учеников${s.sh>=3?' <span style="color:#d73027">(третья смена)</span>':""}`:""}</div>
+  ${s.bad?`<div class="note" style="color:#8a5a00">Мощность в паспорте, похоже, указана с ошибкой — в расчёте не учитывается.</div>`:l>1?`<div class="note">Не помещаются даже в ${sh} ${Model.plural(sh,"смену","смены","смен")}: ${fmt(s.st-s.cap*sh)} учеников</div>`:""}`:`<div class="note" style="margin-top:6px">Мощность и число учеников не найдены в паспортах my.edu.kz${s.num>=213?" (школа новая)":""}.</div>`}
+  <div class="pop-d">${esc(DISTRICTS[s.d].name)} район</div>
+  ${s.id?`<a href="https://my.edu.kz/ru/schools?q=&id=${+s.id}" target="_blank" rel="noopener">Паспорт школы на my.edu.kz →</a>`:""}`}
+const mkSchool=s=>L.circleMarker([s.lat,s.lon],{radius:4,color:"#fff",weight:1,fillColor:sCol(s),fillOpacity:1})
+  .bindTooltip(`<b>${esc(s.n)}</b>${s.cap?`<br>${fmt(s.st)} учеников, ${fmt(s.cap)} мест × ${s.sh||1} ${Model.plural(s.sh||1,"смена","смены","смен")} (загрузка ${pct(s.ld)})`:s.sub?"<br>"+esc(s.sub):""}`,{className:"tt",direction:"top",offset:[0,-6]})
+  .on("click",e=>{L.DomEvent.stopPropagation(e);L.popup({className:"pop",maxWidth:320}).setLatLng(e.latlng).setContent(schoolCard(s)).openOn(map)});
+const privLayer=L.layerGroup(EDU?EDU.filter(s=>s.priv).map(mkSchool):[]).addTo(map);
+// микроучастки: закреплённые за школами территории
+const zoneLayer=L.layerGroup(ZONES.map(z=>L.polygon(z.g,{color:"#0b6e69",weight:1.5,fillColor:"#12a594",fillOpacity:.06,dashArray:"4 3",interactive:false})));
+function zoneAt(ll){return ZONES.filter(z=>inRing(ll.lat,ll.lng,z.g))}
+function zoneHtml(zs){if(!zs.length)return"";const z=zs[0];
+  return `<div class="pop-d"><b>Микроучасток${z.no?" №"+esc(z.no):""}</b> — школы по месту жительства:<ul style="margin:4px 0 0;padding-left:18px">${z.langs.map(l=>`<li>${esc(l.l)}: ${l.s.map(x=>{const s=byNum.get(+x.split(" ")[1]);return `<b>${esc(x)}</b>${s&&s.cap?` <span style="color:${s.ld>1.05?"#d73027":"inherit"}">(загрузка ${pct(s.ld)}${s.sh>=3?", 3 смены":""})</span>`:""}`}).join(", ")}</li>`).join("")}</ul></div>`}
+const schoolLayer=L.layerGroup((EDU||[]).filter(s=>!s.priv).map(mkSchool)).addTo(map);
+const siteLayer=L.layerGroup();
+const SCH_OK=(EDU||[]).filter(s=>!s.priv&&s.cap&&!s.bad);
+let SITES=null;
+function calcSites(){SITES=Model.sites(R,year,SCH_OK,(la,lo)=>districtAt({lat:la,lng:lo}),{count:8,mask:(window.OSM_MASK||{}).bits,capMul:(I.capCheck||{}).mul||1});
+  siteLayer.clearLayers();
+  SITES.sites.forEach((s,k)=>{const html=`<div class="pop-k">Рекомендуемая зона для поиска участка №${k+1} · ${esc(DISTRICTS[s.d].name)} район</div><div class="pop-t">Искать участок под школу на 1 500 мест</div><div>заберёт ≈${fmt(s.relief)} учеников из перегруженных школ рядом (${yl(year)}):</div><ul style="margin:4px 0;padding-left:18px">${s.schools.map(x=>`<li><b>${esc(x.n)}</b>: загрузка ${pct(x.load)}, −${fmt(x.take)} уч., ${fmt(x.m)} м</li>`).join("")}</ul><div class="note">Это не участок, а центр зоны поиска (круг 1,5 км). Парки, вода, русла рек и леса по OpenStreetMap исключены, но свободна ли земля, не проверялось — участок внутри зоны подбирает акимат. Расстояния — по прямой, пешком путь длиннее.</div>`;
+    L.circle([s.lat,s.lon],{radius:1500,color:"#0c3b38",weight:1.5,dashArray:"5 5",fillOpacity:.04,interactive:false}).addTo(siteLayer);
+    L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",iconSize:[30,30],iconAnchor:[15,15],html:`<div style="width:30px;height:30px;border-radius:50%;background:#0c3b38;color:#fff;font:700 14px Inter,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px #0005">${k+1}</div>`})}).bindPopup(html,{className:"pop",maxWidth:320}).addTo(siteLayer)});
+  $("siteTitle").textContent=`Рекомендуемые зоны для поиска участков под школы, ${yl(year)}`;$("siteMask").textContent=SITES.masked?`Исключено точек сетки по OpenStreetMap: ${[["w","вода и русла рек"],["f","леса"],["p","парки и сады"],["n","заповедные территории"],["x","кладбища и др."]].filter(([c])=>SITES.masked[c]).map(([c,t])=>t+" — "+fmt(SITES.masked[c])).join(", ")}; осталось ${fmt(SITES.candidates)} точек-кандидатов.`:"";
+  $("siteCards").innerHTML=SITES.sites.map((s,k)=>`<div class="card pad"><span class="note">Рекомендуемая зона поиска участка №${k+1}</span><h3 style="margin:4px 0 8px">${esc(DISTRICTS[s.d].name)} район</h3><p style="margin:0 0 8px">Школа на 1 500 мест заберёт <b>≈${fmt(s.relief)}</b> учеников из ${s.schools.length} ${Model.plural(s.schools.length,"школы","школ","школ")} рядом:</p><p class="note" style="margin:0">${s.schools.map(x=>`${esc(x.n)} — ${pct(x.load)}, ${fmt(x.m)} м`).join("; ")}</p></div>`).join("")||`<p class="note">В ${yl(year)} перегруженных школ, которые можно разгрузить новой, не найдено.</p>`}
+map.on("overlayadd",e=>{if(e.layer===siteLayer&&!SITES)calcSites()});
+$("showSites").onclick=()=>{location.hash="map";siteLayer.addTo(map);setTimeout(()=>{if(SITES&&SITES.sites.length)map.fitBounds(L.latLngBounds(SITES.sites.map(s=>[s.lat,s.lon])).pad(.3))},80)};
+const zhkLayer=L.layerGroup(I.zhk.map(z=>{const r=Math.max(4,Math.min(11,Math.sqrt(z.apt)/4));
+  return L.circleMarker([z.lat,z.lon],{radius:r,color:"#fff",weight:1,fillColor:"#e07a10",fillOpacity:.9})
+  .bindTooltip(`<b>ЖК ${esc(z.n)}</b><br>${fmt(z.apt)} квартир · сдача ${z.y0===z.y?z.y:z.y0+"–"+z.y}${z.cls?"<br>класс: "+esc(z.cls):""}`,{className:"tt",direction:"top",offset:[0,-6]})
+  .on("click",e=>{L.DomEvent.stopPropagation(e);L.popup({className:"pop",maxWidth:300}).setLatLng(e.latlng).setContent(`<div class="pop-k">Строящийся ЖК · ${z.est?"реестр долевого строительства":z.reg?"Krisha.kz + реестр":"Krisha.kz"}</div><div class="pop-t">${esc(z.n)}</div><div>${z.est?"≈":""}${fmt(z.apt)} квартир${z.est?" (оценка по этажности и подъездам)":""}, сдача ${z.y0===z.y?z.y:z.y0+"–"+z.y}${z.reg?` <span class="tagr">срок по реестру</span>`:""}</div><div class="note">По модели добавит ≈${fmt(z.apt*P.k*P.perKid)} школьников</div><a href="${esc(z.url)}" target="_blank" rel="noopener">${z.est?"Открыть в реестре (developers.kz)":"Открыть на Krisha"} →</a>`).openOn(map)})})).addTo(map);
+L.control.layers({"Карта 2ГИС":base2gis,"Светлая (Esri)":baseEsri},{"Государственные школы":schoolLayer,"Частные школы":privLayer,...(ZONES.length?{"Микроучастки школ":zoneLayer}:{}),"Строящиеся ЖК (Krisha)":zhkLayer,"Зоны поиска участков под школы":siteLayer},{position:"topright"}).addTo(map);
+const hint=L.control({position:"bottomleft"});hint.onAdd=()=>L.DomUtil.create("div","maphint");hint.addTo(map);
+function zoomUi(){const z=map.getZoom();if(R.length)R.forEach((_,i)=>style(i));
+  for(const g of [schoolLayer,privLayer])g.eachLayer(m=>m.setRadius(z<12.5?3:z<15?5:7).setStyle({weight:z<12.5?1:2}));
+  map.getContainer().classList.toggle("near",z>=14);map.getContainer().classList.toggle("close",z>=15);
+  document.querySelector(".maphint").textContent=z<15?"Приблизьте карту колесом мыши, чтобы увидеть улицы и дома":"Щёлкните по дому: что это за здание и к какой школе он прикреплён"}
+map.on("zoomend",zoomUi);
+const TYPES={apartments:"Многоквартирный жилой дом",residential:"Жилой дом",house:"Частный дом",detached:"Частный дом",dormitory:"Общежитие",school:"Школа",kindergarten:"Детский сад",university:"Университет",college:"Колледж",hospital:"Больница",clinic:"Поликлиника",doctors:"Медцентр",commercial:"Коммерческое здание",retail:"Торговое здание",office:"Офисное здание",industrial:"Промышленное здание",warehouse:"Склад",mosque:"Мечеть",church:"Церковь",cathedral:"Собор",hotel:"Гостиница",garage:"Гараж",garages:"Гаражи",construction:"Строящееся здание",mall:"Торговый центр",supermarket:"Супермаркет",restaurant:"Ресторан",cafe:"Кафе",fast_food:"Фастфуд",pharmacy:"Аптека",bank:"Банк",parking:"Парковка",government:"Госучреждение",public:"Общественное здание",civic:"Общественное здание",sports_centre:"Спортивный центр",stadium:"Стадион",park:"Парк",theatre:"Театр",cinema:"Кинотеатр",library:"Библиотека",police:"Полиция",fire_station:"Пожарная часть",post_office:"Почта",train_station:"Вокзал",yes:"Здание"};
+let infoReq=0;
+async function buildingInfo(ll,known){const id=++infoReq,di=districtAt(ll);
+  const link=`https://2gis.kz/almaty?m=${ll.lng.toFixed(6)},${ll.lat.toFixed(6)}/18`;
+  const zh=zoneHtml(zoneAt(ll));const dl=zh+(di>=0?`<div class="pop-d">${esc(DISTRICTS[di].name)} район · загрузка школ в ${yl(year)}: <b>${pct(at(R[di],year).load)}</b></div>`:"");
+  const go=`<a href="${link}" target="_blank" rel="noopener">Открыть это место в 2ГИС →</a>`;
+  const pop=L.popup({maxWidth:300,className:"pop"}).setLatLng(ll).setContent(`<div class="pop-t">Определяю здание…</div>${dl}`).openOn(map);
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${ll.lat}&lon=${ll.lng}&zoom=18&addressdetails=1&extratags=1&accept-language=ru`);
+    const j=await r.json();if(id!==infoReq)return;const a=j.address||{},x=j.extratags||{};
+    const kind=known?known.kind:TYPES[j.type]||TYPES[x.building]||(j.category==="building"?"Здание":j.type?String(j.type).replace(/_/g," "):"Место");
+    const name=known?known.name:j.name||"",addr=[a.road,a.house_number].filter(Boolean).join(", ")||(known&&known.addr)||"адрес не указан";
+    pop.setContent(`<div class="pop-k">${esc(kind)}</div>${name?`<div class="pop-t">${esc(name)}</div>`:""}<div>${esc(addr)}</div>`
+      +(a.suburb||a.neighbourhood?`<div class="note">${esc(a.suburb||a.neighbourhood)}</div>`:"")+(x["building:levels"]?`<div>Этажей: ${esc(x["building:levels"])}</div>`:"")+dl+go)}
+  catch(err){if(id===infoReq)pop.setContent(`<div class="pop-t">Не удалось получить данные о здании</div><div class="note">Проверьте интернет.</div>${dl}${go}`)}}
+function onClick(ll){if(map.getZoom()>=15){buildingInfo(ll);return}const i=districtAt(ll);if(i>=0)select(i)}
+map.on("click",e=>onClick(e.latlng));
+function drawMap(){R.forEach((x,i)=>{const v=at(x,year),def=v.students-v.seats;style(i);
+  layers[i].setTooltipContent(`<b>${esc(x.m.name)} район</b><br>Загрузка школ в ${yl(year)}: <b>${pct(v.load)}</b><br>≈${fmt(v.students)} школьников на ≈${fmt(v.seats)} мест<br>${def>0?`<span style="color:#d73027">не хватает ≈${fmt(def)} мест</span>`:`свободно ≈${fmt(-def)} мест`}<br><span class="note">детей 0–15: ${fmt(x.m.kids[2025][1])} (БНС, 2025)</span>`);
+  labels[i].setIcon(L.divIcon({className:"lbl",iconSize:[0,0],html:`<div>${esc(x.m.name)}<span>${pct(v.load)}</span></div>`}))})}
+
+// ===== карточка района
+function panel(){const x=R[sel],D=x.m,v=at(x,year),def=v.students-v.seats,dl=x.first?x.first-3:null;
+  const k23=D.kids[2023][1],k25=D.kids[2025][1],gr=(k25/k23-1)*100;
+  const pipe=Object.values(D.pipeline).reduce((s,a)=>s+a,0),nz=I.zhk.filter(z=>z.d===sel).length;
+  $("panel").innerHTML=`<h3>${esc(D.name)} район</h3><p class="sub">${x.first?(x.first<=Y0?"Мест не хватает уже сейчас":`Дефицит начнётся в ${yl(x.first)}`):"Дефицита до 2035/36 не ожидается"}</p>
+  <div class="stat"><div><b>${pct(v.load)}</b>загрузка, ${yl(year)}</div><div><b style="color:${def>0?"#d73027":"#1a7f3c"}">${def>0?"−":"+"}${fmt(Math.abs(def))}</b>${def>0?"не хватает мест":"свободных мест"}</div><div><b class="${dl&&dl<=2026?"urgent":""}">${dl?(dl<=2026?"срочно":dl):"—"}</b>решение о школе</div></div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Школьники и места по годам"></svg><div class="ctip" id="ctip"></div></div>
+  <div class="keys"><span><i style="background:#d73027"></i>Школьники (полоса: мягкий – жёсткий)</span><span><i style="background:#121a22"></i>Места (оценка)</span></div>
+  <ul class="zl">
+   <li><span>Дети 0–15 лет, 2025<span class="tagr">БНС</span></span><span>${fmt(k25)}</span></li>
+   <li><span>Рост детей 2023→2025<span class="tagr">БНС</span></span><span style="color:${gr>0?"#d73027":"#1a7f3c"}">${gr>0?"+":""}${gr.toFixed(1)}%</span></li>
+   <li><span>Дефицит мест сейчас<span class="${D.deficitOfficial?"tagr":"tage"}" title="${D.deficitOfficial?esc(D.deficitSrc||""):"оценка модели"}">${D.deficitOfficial?"офиц., "+D.deficitYear:"оценка"}</span></span><span>${D.deficitLabel?esc(D.deficitLabel):fmt(D.deficit)}</span></li>
+   <li><span>Места в школах<span class="tage">расчёт</span></span><span>${fmt(D.seats)}</span></li>
+   <li><span>Строящиеся ЖК<span class="tagr">Krisha</span></span><span>${nz} ЖК · ${fmt(pipe)} кв.</span></li>
+   ${I.edu?`<li><span>Гос. школ<span class="tagr">акимат</span></span><span>${I.edu[sel].schools}${I.edu[sel].priv?` + ${I.edu[sel].priv} частных`:""}</span></li>
+   <li><span>Мест в смену в ${I.edu[sel].withData} школах<span class="tagr">my.edu.kz</span></span><span>${fmt(I.edu[sel].cap)}</span></li>
+   <li><span>Учеников в них<span class="tagr">my.edu.kz</span></span><span>${fmt(I.edu[sel].students)} (загрузка смен ${pct(I.edu[sel].students/(I.edu[sel].capSh||I.edu[sel].cap))})</span></li>
+   <li><span>Не помещаются в свои смены<span class="tagr">my.edu.kz</span></span><span>${I.edu[sel].overShift??"—"} ${Model.plural(I.edu[sel].overShift||0,"школа","школы","школ")}</span></li>`:""}
+  </ul>`;
+  drawChart()}
+function drawChart(){const s=$("chart");if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const x=R[sel];
+  const L0=46,Rr=10,T=10,B=24,max=Math.max(...x.hi.map(d=>d.students),...x.base.map(d=>d.seats))*1.06;
+  const X=t=>L0+(t-Y0)/(YN-Y0)*(W-L0-Rr),Y=v=>T+(1-v/max)*(H-T-B);
+  const band=x.hi.map(d=>`${X(d.t)},${Y(d.students)}`).join(" ")+" "+x.lo.slice().reverse().map(d=>`${X(d.t)},${Y(d.students)}`).join(" ");
+  let cap="";x.base.forEach((d,i)=>{cap+=i?` L${X(d.t)},${Y(x.base[i-1].seats)} L${X(d.t)},${Y(d.seats)}`:`M${X(d.t)},${Y(d.seats)}`});
+  s.innerHTML=[0,.5,1].map(f=>max*f).map(v=>`<line x1="${L0}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8ee"/><text x="${L0-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5c6b7a">${v?Math.round(v/1000)+" тыс":0}</text>`).join("")
+  +YEARS.filter(t=>t%2===1).map(t=>`<text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#5c6b7a">${t}</text>`).join("")
+  +`<polygon points="${band}" fill="#d73027" fill-opacity=".14"/><path d="${cap}" fill="none" stroke="#121a22" stroke-width="2"/>
+  <polyline points="${x.base.map(d=>`${X(d.t)},${Y(d.students)}`).join(" ")}" fill="none" stroke="#d73027" stroke-width="2.5"/>
+  <line x1="${X(year)}" x2="${X(year)}" y1="${T}" y2="${H-B}" stroke="#5c6b7a" stroke-dasharray="3 3"/><g id="cross"></g>`;
+  s.onmousemove=e=>{const b=s.getBoundingClientRect(),yr=Math.max(Y0,Math.min(YN,Math.round(Y0+(e.clientX-b.left-L0)/(W-L0-Rr)*(YN-Y0)))),v=x.base[yr-Y0],t=$("ctip");
+    $("cross").innerHTML=`<line x1="${X(yr)}" x2="${X(yr)}" y1="${T}" y2="${H-B}" stroke="#121a22" stroke-opacity=".35"/><circle cx="${X(yr)}" cy="${Y(v.students)}" r="4" fill="#d73027" stroke="#fff" stroke-width="2"/>`;
+    t.textContent=`${yl(yr)}: школьников ${fmt(v.students)}, мест ${fmt(v.seats)}`;t.style.display="block";t.style.left=Math.max(0,Math.min(X(yr)-t.offsetWidth/2,W-t.offsetWidth))+"px"};
+  s.onmouseleave=()=>{$("ctip").style.display="none";$("cross").innerHTML=""}}
+new ResizeObserver(()=>{if(sel!==null)drawChart()}).observe($("panel"));
+
+// ===== цифры и рейтинг
+const IC={warn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20zM12 10v5M12 18v.5"/></svg>',seat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11V5h14v6M3 11h18v4H3zM6 15v5M18 15v5"/></svg>',school:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10 12 4l9 6v10H3zM10 20v-5h4v5"/></svg>',kids:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 20c0-2.5 1-4 3-4s3 1.5 3 4"/></svg>'};
+function header(){const red=R.filter(x=>at(x,year).load>1),def=R.reduce((s,x)=>s+Math.max(0,at(x,year).students-at(x,year).seats),0);
+  const pl=plan(R,year),need=pl.reduce((s,p)=>s+Math.max(0,p.net),0),st=R.reduce((s,x)=>s+at(x,year).students,0);
+  $("title").textContent=red.length?`В ${yl(year)} учебном году мест в школах не хватит в ${red.length} из ${R.length} районов Алматы`:`В ${yl(year)} учебном году мест в школах хватает во всех районах`;
+  $("kpis").innerHTML=`<div class="card kpi"><span class="ic red">${IC.warn}</span><div><b class="${red.length?"bad":""}">${red.length} из ${R.length}</b><span>районов с дефицитом мест</span></div></div>
+  <div class="card kpi"><span class="ic red">${IC.seat}</span><div><b class="${def?"bad":""}">≈${fmt(def)}</b><span>мест не хватит в ${yl(year)}</span></div></div>
+  <div class="card kpi"><span class="ic">${IC.school}</span><div><b>${Math.ceil(need/1500)}</b><span>школ на 1 500 мест нужно с учётом соседей</span></div></div>
+  <div class="card kpi"><span class="ic">${IC.kids}</span><div><b>${fmt(st)}</b><span>школьников в гос. школах (2026: 314 345)</span></div></div>`;
+  $("rankTitle").textContent=`Где строить следующую школу: ${yl(year)}`;
+  $("rank").innerHTML=`<thead><tr><th>Район</th><th class="n">Загрузка</th><th class="n">Не хватает</th><th class="n hide-s">Закроют соседи</th><th>Что нужно</th><th class="n hide-s">Дефицит с</th><th class="n">Решить до</th></tr></thead><tbody>`
+  +pl.map(p=>`<tr data-i="${p.i}" tabindex="0"><td><b>${esc(p.name)}</b></td><td class="n"><span class="pill" style="background:${col(p.load)};color:${p.load>.85&&p.load<=1.15?"#121a22":"#fff"}">${pct(p.load)}</span></td>
+  <td class="n">${p.def>0?fmt(p.def):"—"}</td><td class="n hide-s">${p.absorb>0?fmt(p.absorb):"—"}</td><td>${p.rec?esc(p.rec):p.def>0?"Хватит мест у соседей":`<span class="note">Запас ${fmt(-p.def)} мест</span>`}</td>
+  <td class="n hide-s">${p.first?yl(p.first):"—"}</td><td class="n">${p.first&&p.def>0?(p.first-3<=2026?"<span class='urgent'>срочно</span>":p.first-3):"—"}</td></tr>`).join("")+"</tbody>";
+  const top=pl.filter(p=>p.net>0).slice(0,3);
+  $("buildCards").innerHTML=top.map((p,n)=>{const x=R[p.i],k=x.m.kids;return`<div class="card pad"><span class="note">Приоритет ${n+1}</span><h3 style="margin:4px 0 8px">${esc(p.name)} район</h3><p style="margin:0 0 8px"><b>${esc(p.rec)}</b> к ${yl(year)}: не хватает ≈${fmt(p.net)} мест после помощи соседей.</p><p class="note" style="margin:0">Детей 0–15 за 2023–2025: ${k[2025][1]>k[2023][1]?"+":""}${fmt(k[2025][1]-k[2023][1])} (БНС). Строится ${fmt(Object.values(x.m.pipeline).reduce((s,a)=>s+a,0))} квартир (Krisha).</p></div>`}).join("")}
+$("rank").addEventListener("click",e=>{const r=e.target.closest("tr[data-i]");if(r){location.hash="map";select(+r.dataset.i)}});
+$("rank").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-i]");if(r&&e.key==="Enter"){location.hash="map";select(+r.dataset.i)}});
+
+// ===== анализ (только факты)
+function hbars(rows,max,color){return rows.map(r=>`<div class="hb"><span>${esc(r.l)}</span><span class="t"><i style="left:${r.v<0?50+r.v/max*50:r.c?50:0}%;width:${Math.abs(r.v)/max*(r.c?50:100)}%;background:${r.col||color}"></i></span><span class="v">${r.t}</span></div>`).join("")}
+function analysis(){
+  $("aDef").innerHTML=hbars(REAL.deficit.map(d=>({l:String(d.year),v:d.value,t:(d.year<=2023?"≈":"")+fmt(d.value)})),36000,"#d73027")+`<p class="note">2025 — на конец мая, до открытия 7 школ осенью 2025.</p>`;
+  const K=I.districts.map(d=>({n:d.name,dk:d.kids[2025][1]-d.kids[2023][1],p:(d.kids[2025][1]/d.kids[2023][1]-1)*100})).sort((a,b)=>b.dk-a.dk);
+  const mk=Math.max(...K.map(k=>Math.abs(k.dk)));
+  $("aKids").innerHTML=hbars(K.map(k=>({l:k.n,v:k.dk,c:1,col:k.dk>0?"#d73027":"#1a9850",t:(k.dk>0?"+":"")+fmt(k.dk)})),mk);
+  const yrs={};for(const d of I.districts){for(const[y,a]of Object.entries(d.delivered))yrs[y]=(yrs[y]||0)+a;for(const[y,a]of Object.entries(d.pipeline))yrs[y]=(yrs[y]||0)+a}
+  const AY=Object.keys(yrs).map(Number).filter(y=>y>=2019&&y<=2029).sort();const ma=Math.max(...AY.map(y=>yrs[y]));
+  $("aApt").innerHTML=hbars(AY.map(y=>({l:String(y),v:yrs[y],col:y<=2025?"#8a97a8":"#e07a10",t:fmt(yrs[y])})),ma)+`<p class="note">Серым — сдано, оранжевым — строится. ${fmt(I.zhkTotal)} ЖК: Krisha и реестр долевого строительства${I.register?` (срез ${esc(I.register.updated)})`:""}; частные дома не входят.</p>`;
+  const top=K[0],sec=K[1],cityK=(I.districts.reduce((s,d)=>s+d.kids[2025][1],0)/I.districts.reduce((s,d)=>s+d.kids[2023][1],0)-1)*100;
+  $("aText").innerHTML=`<div class="finding"><b>Рост сосредоточен в двух районах</b>Детей 0–15 в городе стало больше на ${cityK.toFixed(1)}%, но ${esc(top.n)} (+${fmt(top.dk)}) и ${esc(sec.n)} (+${fmt(sec.dk)}) дали почти весь прирост. В районах ${K.filter(k=>k.dk<0).map(k=>esc(k.n)).join(", ")} детей стало меньше.</div>
+   <div class="finding"><b>Дефицит не уходит четыре года</b>27–34 тыс. мест, несмотря на десятки новых школ: стройка лишь догоняет приток детей (+12–14 тыс. в год по данным управления образования).</div>
+   ${(()=>{const r=C.rows.find(x=>x.n==="Наурызбайский");return `<div class="finding"><b>Гипотеза «дети из новостроек» не подтвердилась</b>Мы проверили, объясняют ли сданные ЖК рост числа детей. В Наурызбайском районе за 2022–2024 годы на Krisha сдано ${fmt(r.A)} квартир, а детей 0–15 за 2023–2025 прибавилось ${fmt(r.dK)}. По всем районам связь почти нулевая (R² = ${C.R2.toFixed(2)}): рост идёт от частного сектора и миграции. Поэтому модель опирается на фактический тренд БНС, а новостройки добавляет сверху.</div>`})()}
+   ${(()=>{const pop=REAL.cityPopulation,p25=pop[2025],cg=(Math.pow(p25/pop[2019],1/6)-1)*100,gp=(2750000/p25-1)*100;
+     const st=t=>R.reduce((s,x)=>s+at(x,t).students,0),mg=(st(2030)/st(2025)-1)*100;
+     return `<div class="finding"><b>Генплан ждёт больше людей, чем модель</b>Генплан Алматы (действует с 16.11.2026) закладывает 2,75 млн жителей к 2030 году — на ${Math.round(gp)}% больше, чем в начале 2025-го. Это продолжение роста 2019–2025 годов (≈${cg.toFixed(1)}% в год). Модель в базовом сценарии даёт +${Math.round(mg)}% школьников к 2030/31, потому что рост районов затухает. Если город будет расти по генплану, ближе к реальности жёсткий сценарий.</div>`})()}`;
+  $("mPerKid").textContent=P.perKid.toFixed(3);
+  $("mCalib").innerHTML=`<p>Мы проверили гипотезу, что дети в районе прибавляются из новых квартир. Прирост детей 0–15 за 2023–2025 (БНС) разложен методом наименьших квадратов на естественный рост и вклад квартир, сданных в 2022–2024 (Krisha). Это 8 точек — исследовательская проверка, а не обученная модель.</p>
+   <div class="scroll"><table><thead><tr><th>Район</th><th class="n">Факт</th><th class="n">Сдано кв.</th><th class="n">Модель</th></tr></thead><tbody>${C.rows.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r.dK)}</td><td class="n">${fmt(r.A)}</td><td class="n">${fmt(r.pred)}</td></tr>`).join("")}</tbody></table></div>
+   <p><b>Вывод: гипотеза не подтвердилась.</b> R² = ${C.R2.toFixed(2)} — новостройки почти не объясняют рост детей. Пример: в Наурызбайском районе сдано ${fmt(C.rows.find(x=>x.n==="Наурызбайский").A)} квартир, а детей прибавилось ${fmt(C.rows.find(x=>x.n==="Наурызбайский").dK)}. Поэтому прогноз строится на фактическом тренде БНС по району. Коэффициент ${C.k.toFixed(2)} ребёнка на квартиру используется только для добавки от строящихся ЖК, и его можно менять в параметрах модели.</p>`;
+  const RU=compute(I,{...P,damp:1}),RD=compute(I,{...P,damp:.85}),nI=RU.findIndex(x=>x.m.name==="Наурызбайский"),n0=RU[nI].base[0].students,nU=RU[nI].base[10].students,nD=RD[nI].base[10].students,cU=RU.reduce((a,x)=>a+x.base[10].students,0),cD=RD.reduce((a,x)=>a+x.base[10].students,0);
+  const B=C.backtest||[],mT=B.reduce((s,b)=>s+Math.abs(b.eT),0)/B.length,mD=B.reduce((s,b)=>s+Math.abs(b.eD),0)/B.length,w=B.slice().sort((a,b)=>Math.abs(b.eT)-Math.abs(a.eT))[0],over=B.filter(b=>b.eT>0).length,sg=x=>(x>0?"+":"")+x.toFixed(1).replace(".",",")+"%";
+  if(B.length)$("mBack").innerHTML=`<p>Прогноз детей 0–15 на начало 2025 года по тренду 2023→2024 сравнили с фактом БНС. <b>Горизонт проверки — один год</b>: у БНС по районам есть только 2023–2025 годы.</p>
+   <div class="scroll"><table><thead><tr><th>Район</th><th class="n">Факт 2025</th><th class="n">Тренд</th><th class="n">Ошибка</th><th class="n">С затуханием 0,85</th><th class="n">Ошибка</th></tr></thead><tbody>${B.map(b=>`<tr><td>${esc(b.n)}</td><td class="n">${fmt(b.fact)}</td><td class="n">${fmt(b.trend)}</td><td class="n">${sg(b.eT)}</td><td class="n">${fmt(b.damped)}</td><td class="n">${sg(b.eD)}</td></tr>`).join("")}</tbody></table></div>
+   <p>Средняя ошибка тренда — ${mT.toFixed(1).replace(".",",")}%, худший случай — ${esc(w.n)} (${sg(w.eT)}). Тренд <b>завышает прогноз в ${over} районах из ${B.length}</b>: рост замедляется, поэтому модель его затухает. На горизонте одного года затухание точность не улучшает (${mD.toFixed(1).replace(".",",")}% против ${mT.toFixed(1).replace(".",",")}%), потому что Наурызбайский район, наоборот, ускорился. Это ограничение мы показываем открыто.</p>
+   <p><b>Зачем тогда затухание.</b> На горизонте одного года оно и не должно помогать: за год рост не успевает замедлиться. Затухание нужно для горизонта 5–10 лет. Без него тренд продолжает рост с постоянной скоростью: в Наурызбайском районе школьников к 2035 году стало бы ${fmt(nU)} — в ${(nU/n0).toFixed(1).replace(".",",")} раза больше, чем сейчас (с затуханием 0,85 — ${fmt(nD)}), а по городу ${fmt(cU)} вместо ${fmt(cD)}. Так долго рост не держится: рождаемость в Алматы падает (−6,6% родившихся за январь–октябрь 2025, БНС), свободная земля в районе застраивается, а генплан ждёт замедления роста города после 2030 года (до 2030 — около 3,7% в год, затем около 2,7%). Значение 0,85 — экспертное допущение, а не результат обучения: его можно поставить на 1 в параметрах модели и сравнить.</p>`;
+  const CC=I.capCheck;if(CC)$("mCap").innerHTML=`<p>Если делить учеников на проектную мощность из паспорта, средняя школа Алматы загружена на ~145%, а некоторые — до 390%. Но официальный дефицит — 29 735 мест на 314 345 учеников, около 10%. Эти цифры не сходятся, поэтому мы проверили, что значит «мощность» в паспорте.</p>
+   <div class="scroll"><table><thead><tr><th>Проверка (${CC.schools} гос. школ с паспортом, пересчёт на всех учеников города)</th><th class="n">Результат</th></tr></thead><tbody>
+    <tr><td>Школы в 1 смену (${CC.oneShift.n}): медиана «ученики / мощность»</td><td class="n">${pct(CC.oneShift.med)}</td></tr>
+    <tr><td>Школы в 2 смены (${CC.twoShift.n}): медиана «ученики / мощность»</td><td class="n">${pct(CC.twoShift.med)}</td></tr>
+    <tr><td>Сумма «ученики − мощность» по городу</td><td class="n">${fmt(CC.asIs)}</td></tr>
+    <tr><td>Сумма «ученики − 2 × мощность» по городу</td><td class="n">${fmt(CC.x2)}</td></tr>
+    <tr><td>Официальный дефицит города</td><td class="n"><b>${fmt(CC.official)}</b></td></tr>
+    <tr><td>Множитель, при котором сумма совпадает с официальной</td><td class="n"><b>${String(CC.mul).replace(".",",")} × мощность</b></td></tr>
+   </tbody></table></div>
+   <p><b>Вывод: мощность в паспорте — на одну смену.</b> Двухсменные школы загружены почти ровно вдвое сильнее односменных. Поэтому на сайте <b>загрузка школы = ученики / (мощность × число смен)</b>: средняя школа загружена примерно на 70% своих смен, а не на 145%, и только ${CC.overPerShift} школ из ${CC.schools} не помещаются в свои смены. Официальные 29 735 лежат между двумя вариантами: превышение над одной сменой даёт в ${(CC.asIs/CC.official).toFixed(1).replace(".",",")} раза больше, над двумя — в ${(CC.official/CC.x2).toFixed(1).replace(".",",")} раза меньше. Методику управления образования мы не знаем; с ней совпадает порог ${String(CC.mul).replace(".",",")} × мощность, и именно его мы используем, чтобы распределить дефицит по районам и найти перегруженные школы для зон поиска участков.</p>`;  const ML=window.ML;if(ML&&ML.cv){const g=ML.cv.gbr,dB=ML.cv.district,cB=ML.cv.city,lo=ML.lodo.gbr,lB=ML.lodo.district,c1=x=>String(x).replace(".",","),top=ML.importance.filter(x=>x.imp>0.1),mx=Math.max(...top.map(x=>x.imp)),
+    why={"+":"выше, когда признак больше","−":"выше, когда признак меньше","≈":"связь неоднозначна"};
+   $("mML").innerHTML=`<p>На 8 районах модель не обучить (отсюда R² = 0,02 выше), поэтому мы спустились на уровень школ: <b>${ML.n} гос. школ</b> с паспортом my.edu.kz. Модель — <b>градиентный бустинг</b> (sklearn, 300 деревьев глубины 3), для сравнения — случайный лес. Она предсказывает загрузку школы (ученики / (мощность × число смен)) по ${ML.features.length} признакам окружения: этажная площадь жилья вокруг школы и в её микроучастке (здания OpenStreetMap: площадь × этажность), жильё на одно школьное место, квартиры сданных и строящихся ЖК в 1,5 км (Krisha), соседние гос. и частные школы, доля частного сектора, рост детей в районе (БНС), язык обучения, тип школы, номер школы как прокси возраста (дата открытия в паспортах пустая).</p>
+   <div class="scroll"><table><thead><tr><th>Проверка</th><th class="n">ML-модель</th><th class="n">Среднее по району</th><th class="n">Среднее по городу</th></tr></thead><tbody>
+    <tr><td>5-кратная кросс-валидация ×10: средняя ошибка загрузки</td><td class="n"><b>${c1(g.mae)} п.п.</b></td><td class="n">${c1(dB.mae)} п.п.</td><td class="n">${c1(cB.mae)} п.п.</td></tr>
+    <tr><td>то же, ранговая корреляция с фактом (Спирмен)</td><td class="n"><b>${c1(g.spearman)}</b></td><td class="n">${c1(dB.spearman)}</td><td class="n">${c1(cB.spearman)}</td></tr>
+    <tr><td>«Оставь район»: модель не видела район вовсе</td><td class="n"><b>${c1(lo.mae)} п.п.</b></td><td class="n">${c1(lB.mae)} п.п.</td><td class="n">—</td></tr>
+   </tbody></table></div>
+   <p><b>Честный результат: модель лучше простого среднего, но объясняет загрузку слабо</b> (R² ≈ ${c1(g.r2.toFixed(2))}–${c1(ML.cv.rf.r2.toFixed(2))}). Ошибка снижается на ${c1((dB.mae-g.mae).toFixed(1))} п.п. относительно среднего по району. Загрузка конкретной школы во многом зависит от того, чего нет в открытых данных: популярности школы, приёма вне микроучастка, точности паспортов. Поэтому прогнозы ML-модели по отдельным школам мы на карте не показываем.</p>
+   <p style="margin-bottom:6px"><b>Что важно для модели</b> — насколько растёт ошибка, если перемешать признак (permutation importance на отложенных фолдах):</p>
+   <div role="table" aria-label="Важность признаков">${top.map(x=>`<div role="row" style="display:grid;grid-template-columns:minmax(180px,2fr) 3fr 70px;gap:10px;align-items:center;padding:4px 0;font-size:14px"><span role="cell">${esc(x.f)}<br><span class="note">загрузка ${why[x.dir]}</span></span><span role="cell" style="background:#eef2f1;border-radius:4px;height:12px"><span style="display:block;height:12px;width:${(x.imp/mx*100).toFixed(1)}%;background:var(--acc);border-radius:4px"></span></span><span role="cell" class="n" style="text-align:right">${c1(x.imp.toFixed(1))} п.п.</span></div>`).join("")}</div>
+   <p><b>Вывод совпадает с районным уровнем:</b> квартиры новых ЖК рядом со школой загрузку не предсказывают. Сильнее всего перегружены школы на окраинах, в частном секторе и там, где на одно школьное место приходится больше жилья. Это ещё один довод, что рост идёт не только из новостроек. Гипотеза о перегрузке казахскоязычных школ не подтвердилась.</p>
+   <p><b>История итераций</b> (средняя ошибка, п.п.): 1) загрузка от мощности одной смены, 13 признаков — 43,6 против 44,8 у среднего по району; 2) + язык обучения, тип школы, «жильё на место» — 42,0 против 44,8; 3) загрузка исправлена на число смен — ${c1(g.mae)} против ${c1(dB.mae)}. Ошибка в третьей итерации вдвое меньше только потому, что загрузка теперь в другом масштабе (делится на 2 смены). Выигрыш над средним по району остался тем же (около 5–6%), и «расстояние до центра» осталось главным признаком. Значит, слабый R² и роль окраин — не следствие сменности: ${CC?CC.twoShift.n:174} из ${CC?CC.schools:181} школ и так работают в две смены.</p>`}  const F=window.FACTS;if(F&&F.items){const ok=F.items.filter(x=>x.проверка_цитаты),dist=F.items.filter(x=>x.сверка),col={"совпадает":"#1e7d4f","не районная":"#b4231b","расходится":"#a35b00"},row=x=>`<tr><td>${esc(x.район||"—")}</td><td>${esc(x.показатель)}</td><td class="n">${x.приблизительно?"≈ ":""}${fmt(x.значение)}</td><td>${esc(x.охват||"")}</td><td>${x.год||"—"}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></td><td style="font-size:13px;color:var(--mut)">«${esc(x.цитата)}»</td></tr>`;
+   $("mFacts").innerHTML=`<p>Скрипт <code>scripts/extract_facts.js</code> даёт языковой модели (${esc(F.model||"")}) ${F.sources.filter(s=>s.ok).length} статей и сообщений акимата. Модель вытаскивает цифры в таблицу: район, показатель, значение, год, <b>охват</b> (весь район или отдельные школы) и дословную цитату. Затем скрипт проверяет без ИИ, что цитата действительно есть в статье и что в ней есть это число: подтвердилось ${ok.length} фактов из ${F.items.length}, остальные отброшены. Последний шаг — сверка с цифрами, на которых работает модель прогноза.</p>
+   <div class="scroll"><table><thead><tr><th>Район</th><th class="n">Цифра в новости</th><th>Охват</th><th>Сверка с моделью</th><th>Источник</th></tr></thead><tbody>${dist.filter(x=>x.проверка_цитаты).map(x=>`<tr><td>${esc(x.район)}</td><td class="n">${x.приблизительно?"≈ ":""}${fmt(x.значение)}</td><td>${esc(x.охват)}</td><td><b style="color:${col[x.сверка.статус]||"inherit"}">${esc(x.сверка.статус)}</b> — ${esc(x.сверка.текст)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></td></tr>`).join("")}</tbody></table></div>
+   <p><b>Так ловится ошибка с 6 082.</b> Эту цифру модель-извлекатель пометила охватом «школы»: в статье это места по шести самым перегруженным школам района («шесть организаций образования Наурызбайского (на 6082 места)»), а не дефицит района. Раньше она стояла на сайте как районный дефицит; теперь в расчёте официальная цифра акима — более 4 000. Строка «расходится» с 3 572 — это прошлогодняя цифра из той же статьи («вырос с 3 572 до более чем четырёх тысяч»).</p>
+   <details><summary>Все подтверждённые факты (${ok.length}) · извлечено ${esc(F.built)}</summary><div class="scroll"><table><thead><tr><th>Район</th><th>Показатель</th><th class="n">Значение</th><th>Охват</th><th>Год</th><th>Источник</th><th>Цитата</th></tr></thead><tbody>${ok.map(row).join("")}</tbody></table></div></details>`}  const S=[["БНС РК: численность населения по полу и возрастным группам (2023–2025)",REAL.population.url],...REAL.deficit.map(d=>[`Дефицит ${d.year}: ${d.src}`,d.url]),...REAL.students.map(s=>[`Школьники ${s.year}: ${s.src}`,s.url]),["Krisha.kz — каталог новостроек Алматы","https://krisha.kz/complex/search/almaty/"],["my.edu.kz — паспорта организаций образования (мощность, ученики, смены)","https://my.edu.kz/ru/schools"],["Карта микроучастков школ Алматы (Яндекс Конструктор)","https://yandex.kz/maps/162/almaty/?um=constructor%3A9e7fd23bf527f8bffa1f87ade363ee36a55242f61455eece4b8afb4258e5a796"],["Карта микроучастков с частными школами (Яндекс Конструктор)","https://yandex.kz/maps/162/almaty/?um=constructor%3A053a957ecd61d8fd3eaa37e2a5830e2da0369ca26db74cb6ac8141ecf4abb38a"],["Генеральный план г. Алматы (постановление № 349, ред. 16.11.2026)","https://adilet.zan.kz/rus/docs/P2300000349"],["Реестр долевого строительства РК — сроки ввода ЖК (через developers.kz, срез 06.12.2026)","https://developers.kz/market/almaty"],["8 новых школ 2026 по районам: Tengrinews, 23.07.2026","https://tengrinews.kz/tengri-institutions/gde-v-almatyi-otkryivayut-novyie-shkolyi-i-detskie-sadyi-604584/"],["OpenStreetMap — границы районов","https://www.openstreetmap.org"]];
+  $("sources").innerHTML=[...new Map(S.map(s=>[s[1]+s[0],s])).values()].map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}
+
+// ===== родители
+function parents(){const i=+$("pm").value,t=+$("py").value,x=R[i],v=at(x,t);
+  const free=(x.m.nb||[]).map(j=>({n:R[j].m.name,l:at(R[j],t).load})).filter(n=>n.l<.97).sort((a,b)=>a.l-b.l);
+  const [c,h,txt]=v.load<.95?["#1a9850","Место будет",`Школы района загружены примерно на ${pct(v.load)}.`]:
+    v.load<=1.05?["#e09a00","Будет тесно",`Загрузка около ${pct(v.load)}. Место, скорее всего, найдётся, но классы будут полными, возможна вторая смена.`]:
+    ["#d73027","Мест не хватит",`Загрузка около ${pct(v.load)}: ≈${fmt(v.students)} школьников на ≈${fmt(v.seats)} мест. Вероятны вторая смена или школа в другом районе.`];
+  $("pout").innerHTML=`<div class="verdict card" style="border-left-color:${c}"><span class="note">${esc(x.m.name)} район, ${yl(t)}</span><b style="color:${c}">${h}</b><p style="margin:0">${txt}</p>
+  <p class="note" style="margin:12px 0 0">${free.length?"Свободнее у соседей: "+free.map(n=>esc(n.n)+" ("+pct(n.l)+")").join(", "):"У соседних районов свободных мест тоже мало."} Это прогноз по району в целом; в отдельных школах ситуация может отличаться.</p></div>`}
+
+// ===== общий пересчёт
+function select(i){sel=i;$("pm").value=i;drawMap();panel();parents()}
+function all(){R=compute(I,P);$("yv").textContent=yl(year);header();drawMap();if(sel!==null)panel();parents();if(location.hash==="#build"||map.hasLayer(siteLayer))calcSites();else SITES=null}
+function fillSel(){$("pm").innerHTML=I.districts.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join("");$("py").innerHTML=YEARS.slice(1).map(t=>`<option value="${t}">${yl(t)}</option>`).join("");$("py").value="2030"}
+const sync=()=>{$("kv").textContent=P.k.toFixed(2);$("bv").textContent=(P.b>0?"+":"")+(P.b*100).toFixed(1)+" п.п.";$("dv").textContent=P.d;$("mv").textContent=P.damp.toFixed(2)};
+$("year").oninput=e=>{year=+e.target.value;all()};
+for(const id of["k","b","d","damp"])$(id).oninput=e=>{P[id]=+e.target.value;sync();all()};
+$("plan").onchange=e=>{P.plan2026=e.target.checked;all()};
+$("scen").onclick=e=>{const b=e.target.closest("button");if(!b)return;P.s=b.dataset.s;for(const x of $("scen").children)x.setAttribute("aria-pressed",x===b);all()};
+$("pm").onchange=()=>select(+$("pm").value);$("py").onchange=parents;
+let timer=null;$("play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ Пуск";return}
+  $("play").textContent="❚❚ Пауза";if(year>=YN)year=Y0;timer=setInterval(()=>{year++;$("year").value=year;all();if(year>=YN){clearInterval(timer);timer=null;$("play").textContent="▶ Пуск"}},900)};
+
+// ===== ИИ-ассистент
+const chat=$("chat"),drawer=$("drawer"),hist=[];let busy=false,aiOk=null;
+const SUGG=["Что будет в 2030 году, если все ЖК задержат на 2 года?","Где срочнее всего нужна новая школа и почему?","Насколько загружена школа №157?","Хочу купить квартиру в Бостандыкском районе, ребёнок пойдёт в школу в 2030. Будет ли место?","Какие данные здесь реальные, а какие — оценка?","Как работает модель прогноза?"];
+function md(t){const lines=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");let h="",ul=false;
+  for(const l of lines){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){h+="<ul>";ul=true}h+=`<li>${m[1]}</li>`}else{if(ul){h+="</ul>";ul=false}if(l.trim())h+=`<p>${l.replace(/^#+\s*/,"")}</p>`}}
+  return h+(ul?"</ul>":"")}
+function bubble(role,html,cls=""){const d=document.createElement("div");d.className=`msg ${role} ${cls}`;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function intro(){chat.innerHTML="";bubble("a",md("Здравствуйте! Я помогу разобраться с прогнозом мест в школах Алматы: где не хватает мест, где строить школы, что ждёт конкретный район. Отвечаю по данным БНС, Krisha и акимата, которые показаны на этой странице."));
+  const c=document.createElement("div");c.className="chips";c.innerHTML=SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join("");c.onclick=e=>{const b=e.target.closest("button");if(b)ask(b.textContent)};chat.appendChild(c)}
+function snapshot(){const L=[`Открытый раздел: ${location.hash.slice(1)||"map"}. Учебный год на ползунке: ${yl(year)}. Сценарий: ${P.s==="base"?"базовый":P.s==="low"?"мягкий":"жёсткий"}. Параметры: детей на квартиру ${P.k}, рождаемость ${P.b}, задержка ЖК ${P.d} лет, сохранение роста ${P.damp}, 8 школ 2026 ${P.plan2026?"учтены":"не учтены"}.`];
+  if(sel!==null)L.push(`Выбран район: ${R[sel].m.name}.`);
+  if(location.hash==="#parents")L.push(`Форма для родителей: район ${R[+$("pm").value].m.name}, 1 класс в ${yl(+$("py").value)}.`);
+  L.push("Прогноз по районам (загрузка / школьники / места / первый год дефицита):");
+  for(const x of R)L.push(`- ${x.m.name}: ${[year,2030,2035].map(t=>`${yl(t)} ${pct(at(x,t).load)} (${fmt(at(x,t).students)} / ${fmt(at(x,t).seats)})`).join("; ")}; дефицит с ${x.first?yl(x.first):"—"}`);
+  L.push("Рейтинг «где строить» на "+yl(year)+": "+plan(R,year).map(p=>`${p.name}: ${p.rec||"не нужно"} (нетто ${fmt(p.net)})`).join("; "));
+  return L.join("\n")}
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;$("aiSend").disabled=true;
+  const chips=chat.querySelector(".chips");if(chips)chips.remove();
+  bubble("u",esc(q));hist.push({role:"user",content:q});
+  const a=bubble("a",'<span class="typing"><i></i><i></i><i></i></span>');let text="",err=null;
+  try{const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:hist,page:snapshot()})});
+    if(!r.ok||!r.body)throw new Error("server");
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+      while((k=buf.indexOf("\n\n"))>=0){const line=buf.slice(0,k).replace(/^data: /,"");buf=buf.slice(k+2);if(!line)continue;
+        const ev=JSON.parse(line);if(ev.type==="tool"){const t=document.createElement("div");t.className="aitool";t.textContent=ev.data;chat.insertBefore(t,a);chat.scrollTop=chat.scrollHeight}else if(ev.type==="text"){text+=ev.data;a.innerHTML=md(text);chat.scrollTop=chat.scrollHeight}else if(ev.type==="error")err=ev.data}}
+  }catch(e){err=aiOk===false?"Ассистент работает только в локальной версии сайта: запустите npm start и откройте http://localhost:8000.":"Не удалось связаться с ассистентом. Проверьте, что сервер запущен (npm start) и есть интернет."}
+  if(err){if(!text)a.remove();bubble("a",esc(err),"err");if(!text)hist.pop()}else hist.push({role:"assistant",content:text});
+  busy=false;$("aiSend").disabled=false;$("aiInput").focus()}
+function openAi(preset){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");if(!chat.children.length)intro();
+  if(preset==="district"&&sel!==null)ask(`Расскажи про ${R[sel].m.name} район: что с местами в школах сейчас и в ${yl(year)}, и что делать?`);
+  else if(preset==="parents")ask(`Будет ли место в школе в районе ${R[+$("pm").value].m.name}, если ребёнок пойдёт в 1 класс в ${yl(+$("py").value)}? Что посоветуешь?`);
+  else setTimeout(()=>$("aiInput").focus(),260)}
+for(const b of document.querySelectorAll("[data-ask]"))b.addEventListener("click",()=>openAi(b.dataset.ask));
+$("closeAi").onclick=()=>{drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("open"))$("closeAi").click()});
+$("aiForm").onsubmit=e=>{e.preventDefault();const v=$("aiInput").value;$("aiInput").value="";ask(v)};
+$("aiInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("aiForm").requestSubmit()}});
+fetch("api/status").then(r=>r.ok?r.json():Promise.reject()).then(s=>{aiOk=true;$("aiStatus").textContent=`модель ${s.model} · по данным этой страницы`}).catch(()=>{aiOk=false;$("aiStatus").textContent="доступен в локальной версии (npm start)"});
+
+sync();fillSel();R=compute(I,P);sel=I.districts.findIndex(m=>m.name==="Наурызбайский");$("pm").value=sel;all();zoomUi();analysis();route();
+}
+</script>
+</body>
+</html>
